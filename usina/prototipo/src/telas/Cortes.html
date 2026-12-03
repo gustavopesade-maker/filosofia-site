@@ -1,0 +1,66 @@
+<style>
+.mom{display:grid;grid-template-columns:auto 86px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border:1px solid #2A2E34;border-radius:11px;background:#111316}
+.mom.sel{border-color:#4A3A1F;background:#17150F}
+.mom input{width:18px;height:18px;accent-color:#F2A93B;margin:2px 0 0}
+.mom .tc{font:600 12px 'Space Grotesk',sans-serif;color:#A0A7AF}
+.frame{width:100%;max-width:280px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#0B0C0E;border:1px solid #2A2E34;margin:0 auto}
+.frame .ttl{padding:16px 14px 12px;background:#F2A93B;color:#1A1204;font:700 16px 'Space Grotesk',sans-serif;line-height:1.15;text-transform:uppercase}
+.frame .vid{flex:1;background:linear-gradient(180deg,#2B2F36,#1A1D22);display:flex;align-items:center;justify-content:center;position:relative}
+.frame .person{width:96px;height:96px;border-radius:50%;background:#3B414A}
+.frame .person::after{content:"";display:block}
+.frame .leg{position:absolute;left:12px;right:12px;bottom:18px;text-align:center;font:800 18px 'Space Grotesk',sans-serif;color:#FFFFFF;text-shadow:0 2px 0 #000}
+.frame .leg em{font-style:normal;color:#F2A93B}
+.frame .ft{padding:10px 14px;background:#111316;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+</style>
+      <div class="card-h">
+        <div>
+          <h1 class="h1">Cortes</h1>
+          <div class="muted">Transforme um podcast ou vídeo longo em cortes verticais com a moldura do canal.</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) minmax(0,.8fr);gap:16px;align-items:start">
+        <section class="card" aria-label="Vídeo de origem">
+          <h2 class="h2">Vídeo de origem</h2>
+          <div class="field"><label class="lbl" for="link">Link ou arquivo</label><input class="input" id="link" type="text" value="youtube.com/watch?v=podcast-ep-112"></div>
+          <div class="sub" style="flex-direction:row;align-items:center;gap:12px"><div class="thumb t5" style="width:96px;flex:none;padding:6px;font-size:9px">EP 112</div><div style="min-width:0"><div style="font-weight:600;font-size:13px">Podcast Ciência Viva · ep. 112</div><div class="dim">2:14:08 · 2 pessoas falando</div></div></div>
+          <div class="g2">
+            <div class="field"><span class="lbl">Quantos cortes</span><div class="stepper" style="display:inline-flex;align-items:center;border:1px solid #2F333A;border-radius:9px;overflow:hidden;align-self:flex-start"><button type="button" aria-label="Menos" style="width:34px;height:36px;border:0;background:#1C1F23;color:#ECEEF0;font-size:16px">−</button><input type="text" value="6" aria-label="Quantos cortes" style="width:40px;height:36px;border:0;background:#111316;color:#ECEEF0;text-align:center;font:600 14px 'Space Grotesk',sans-serif"><button type="button" aria-label="Mais" style="width:34px;height:36px;border:0;background:#1C1F23;color:#ECEEF0;font-size:16px">+</button></div></div>
+            <div class="field"><label class="lbl" for="dur">Duração</label><select class="input select" id="dur"><option>45–60 s</option><option>30–45 s</option><option>60–90 s</option></select></div>
+          </div>
+          <div class="field"><label class="lbl" for="ped">O que procurar</label><textarea class="input" id="ped" rows="3">Momentos com fato surpreendente sobre animais ou uma discussão boa entre os dois.</textarea></div>
+          <div class="field"><span class="lbl">Enquadramento</span><div class="segctl" role="group" aria-label="Enquadramento"><button type="button" class="on">Segue quem fala</button><button type="button">Tela dividida</button><button type="button">Inteiro</button></div></div>
+          <label class="sw"><input type="checkbox" checked>Legenda palavra por palavra</label>
+          <label class="sw"><input type="checkbox">Dublar para português</label>
+          <button class="btn pri" type="button">Encontrar momentos</button>
+        </section>
+
+        <section class="card" aria-label="Momentos encontrados">
+          <div class="card-h"><h2 class="h2">Momentos encontrados</h2><span class="dim">4 de 6 marcados</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label class="mom sel"><input type="checkbox" checked><span class="tc">12:40<br>13:32</span><span><b>"O tardígrado sobrevive no espaço"</b><span class="dim" style="display:block">gancho forte nos 2 s · os dois riem no fim · nota 9</span></span></label>
+            <label class="mom sel"><input type="checkbox" checked><span class="tc">34:05<br>34:58</span><span><b>Discussão: polvo é inteligente?</b><span class="dim" style="display:block">opiniões opostas, ritmo rápido · nota 8</span></span></label>
+            <label class="mom sel"><input type="checkbox" checked><span class="tc">58:11<br>59:02</span><span><b>"A baleia que canta a mesma música"</b><span class="dim" style="display:block">história completa em 50 s · nota 8</span></span></label>
+            <label class="mom"><input type="checkbox"><span class="tc">1:12:30<br>1:13:41</span><span><b>Pergunta do público sobre dinossauros</b><span class="dim" style="display:block">bom conteúdo, começo lento · nota 6</span></span></label>
+            <label class="mom sel"><input type="checkbox" checked><span class="tc">1:40:02<br>1:40:49</span><span><b>"Nunca toque num peixe-pedra"</b><span class="dim" style="display:block">alerta + fato chocante · nota 9</span></span></label>
+            <label class="mom"><input type="checkbox"><span class="tc">2:01:15<br>2:02:20</span><span><b>Recado final do convidado</b><span class="dim" style="display:block">sem contexto fora do episódio · nota 4</span></span></label>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Moldura">
+          <div class="card-h"><h2 class="h2">Moldura</h2></div>
+          <div class="segctl" role="group" aria-label="Estilo"><button type="button" class="on">Clássica</button><button type="button">Neon</button><button type="button">Limpa</button></div>
+          <div class="frame">
+            <div class="ttl">O bicho que sobrevive no espaço</div>
+            <div class="vid"><div class="person"></div><div class="leg">ELE AGUENTA <em>RADIAÇÃO</em></div></div>
+            <div class="ft"><span class="av" style="width:22px;height:22px;font-size:9px;border-radius:6px">AX</span>O Axolote Explica · corte do ep. 112</div>
+          </div>
+          <div class="dim">Cores e fontes vêm da Identidade do canal.</div>
+          <button class="btn pri" type="button">Gerar 4 cortes</button>
+        </section>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">yt-dlp · baixa o vídeo</span><span class="tool">Whisper · transcrição com tempo</span><span class="tool">Claude · escolhe os momentos</span><span class="tool">Detecção de rosto · enquadra</span><span class="tool">ffmpeg · corta e põe moldura</span><span class="tool">Voz do canal · dublagem</span>
+      </div>

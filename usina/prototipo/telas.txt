@@ -1,0 +1,23 @@
+Main|Início|Main
+Producao|Produção · Pente-fino|Producao
+Aprovacao|Aprovação|Aprovacao
+Calendario|Calendário|Calendario
+Moldes|Moldes|Moldes
+EmAlta|Redes · Em alta|EmAlta
+RaioX|Redes · Raio-x de perfil|EmAlta
+MeuCanal|Redes · Meu canal × referências|EmAlta
+Cortes|Cortes|Cortes
+Identidade|Identidade|Identidade
+Voz|Voz|Voz
+Conexoes|Conexões|Conexoes
+Configuracoes|Configurações|Configuracoes
+Assistente|Assistente|Assistente
+NovoTema|Produção · Novo tema|Producao
+ProducaoPauta|Produção · Pauta|Producao
+ProducaoRoteiro|Produção · Roteiro|Producao
+ProducaoVoz|Produção · Voz|Producao
+ProducaoVisual|Produção · Visual|Producao
+ProducaoSom|Produção · Som|Producao
+ProducaoMontagem|Produção · Montagem|Producao
+Escritorio|Escritório|Escritorio
+Historico|Histórico|Historico

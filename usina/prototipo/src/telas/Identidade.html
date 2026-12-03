@@ -1,0 +1,80 @@
+<style>
+.banner{height:150px;border-radius:12px;background:linear-gradient(120deg,#0F3B3E 0%,#1E6B66 45%,#F2A0B8 100%);position:relative;overflow:hidden}
+.banner::after{content:"";position:absolute;right:40px;top:30px;width:90px;height:90px;border-radius:50%;background:#F7C4D2;opacity:.6}
+.avatar-big{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#F7C4D2,#E07A9A);border:4px solid #16181B;margin-top:-48px;margin-left:20px;position:relative}
+.sw-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.swatch{display:flex;flex-direction:column;gap:6px}
+.swatch i{display:block;height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.08)}
+.swatch b{font-size:12px}
+.swatch span{font:500 11px 'Space Grotesk',sans-serif;color:#7D858E}
+.font-s{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:10px;background:#111316;border:1px solid #262A30}
+.pv-thumb{aspect-ratio:16/9;border-radius:10px;background:#0F3B3E;position:relative;overflow:hidden;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end}
+.pv-thumb b{font:700 22px 'Space Grotesk',sans-serif;color:#FFFFFF;line-height:1;text-transform:uppercase}
+.pv-thumb b em{font-style:normal;color:#F7C4D2}
+.pv-thumb::before{content:"";position:absolute;right:-20px;top:-10px;width:120px;height:120px;border-radius:50%;background:#E07A9A;opacity:.85}
+.pv-scene{aspect-ratio:16/9;border-radius:10px;background:#F5EFE6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pv-scene b{font:700 44px 'Space Grotesk',sans-serif;color:#0F3B3E;line-height:1}
+.pv-scene span{font:600 12px Inter,sans-serif;color:#1E6B66}
+</style>
+      <div class="card-h">
+        <div>
+          <h1 class="h1">Identidade do canal</h1>
+          <div class="muted">Cores, fontes e marca do canal, usadas nas capas, nas cenas e na moldura dos cortes.</div>
+        </div>
+        <div class="row" style="flex-wrap:wrap"><button class="btn" type="button">Criar do zero</button><button class="btn pri" type="button">Importar do YouTube de novo</button></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="Do YouTube">
+            <div class="card-h"><h2 class="h2">Importado do YouTube</h2><span class="dim">foto do perfil e banner</span></div>
+            <div style="margin-bottom:-6px"><div class="banner" role="img" aria-label="Banner do canal"></div><div class="avatar-big" role="img" aria-label="Foto do perfil"></div></div>
+          </section>
+
+          <section class="card" aria-label="Paleta">
+            <div class="card-h"><h2 class="h2">Paleta tirada das imagens</h2><button class="btn sm" type="button">Trocar uma cor</button></div>
+            <div class="sw-row">
+              <div class="swatch"><i style="background:#0F3B3E"></i><b>Fundo</b><span>#0F3B3E</span></div>
+              <div class="swatch"><i style="background:#1E6B66"></i><b>Apoio</b><span>#1E6B66</span></div>
+              <div class="swatch"><i style="background:#E07A9A"></i><b>Destaque</b><span>#E07A9A</span></div>
+              <div class="swatch"><i style="background:#F7C4D2"></i><b>Realce</b><span>#F7C4D2</span></div>
+              <div class="swatch"><i style="background:#F5EFE6"></i><b>Texto claro</b><span>#F5EFE6</span></div>
+            </div>
+            <div class="g2">
+              <div class="font-s"><span class="dim">Títulos</span><span style="font:700 24px 'Space Grotesk',sans-serif">Space Grotesk</span></div>
+              <div class="font-s"><span class="dim">Legendas e texto</span><span style="font:600 22px Inter,sans-serif">Inter</span></div>
+            </div>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="Aplicar em">
+            <h2 class="h2">Aplicar em</h2>
+            <label class="sw"><input type="checkbox" checked>Capas</label>
+            <label class="sw"><input type="checkbox" checked>Texto das cenas e números grandes</label>
+            <label class="sw"><input type="checkbox" checked>Moldura dos cortes</label>
+            <label class="sw"><input type="checkbox" checked>Legendas</label>
+            <label class="sw"><input type="checkbox">Mascote em todos os shorts</label>
+          </section>
+
+          <section class="card" aria-label="Prévia">
+            <h2 class="h2">Prévia</h2>
+            <div class="g2">
+              <div style="display:flex;flex-direction:column;gap:6px"><div class="pv-thumb"><b>Ele nunca<br><em>cresce</em></b></div><span class="dim">Capa</span></div>
+              <div style="display:flex;flex-direction:column;gap:6px"><div class="pv-scene"><b>400</b><span>anos de vida</span></div><span class="dim">Cena com número</span></div>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Criar do zero">
+            <h2 class="h2">Canal novo, sem foto ainda?</h2>
+            <div class="muted" style="font-size:13px">Descreva o canal em uma frase e a IA propõe 3 identidades completas (paleta, fontes, avatar e banner) para você escolher.</div>
+            <div class="field"><label class="lbl" for="desc">Sobre o canal</label><input class="input" id="desc" type="text" placeholder="Ex.: filosofia antiga explicada com calma, tom sério"></div>
+            <button class="btn sm" type="button" style="align-self:flex-start">Propor 3 identidades</button>
+          </section>
+        </div>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">YouTube Data API · foto e banner</span><span class="tool">Pillow · tira a paleta</span><span class="tool">Google Fonts</span><span class="tool">Claude · propõe identidade</span>
+      </div>

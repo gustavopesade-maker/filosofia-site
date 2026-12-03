@@ -1,0 +1,69 @@
+<style>
+.mold{background:#16181B;border:1px solid #2A2E34;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.mold .pv{aspect-ratio:16/9;position:relative;display:flex;align-items:flex-end;padding:10px;box-sizing:border-box}
+.mold .pv span{font:700 12px 'Space Grotesk',sans-serif;color:#FFFFFF;text-transform:uppercase;letter-spacing:.02em}
+.mold .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.mold .nm{font-weight:600}
+.mold.mine{border-color:#4A3A1F}
+.tag{font-size:11px;color:#A0A7AF;background:#1F2328;border-radius:5px;padding:2px 7px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #23262B}
+.step:first-of-type{border-top:0}
+.sn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 12px 'Space Grotesk',sans-serif;background:#23262B;color:#A0A7AF}
+.sn.done{background:#F2A93B;color:#1A1204}
+.sn.now{border:2px solid #F2A93B;color:#F2A93B;background:transparent;box-sizing:border-box}
+.trait{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13px}
+</style>
+      <div class="card-h">
+        <div>
+          <h1 class="h1">Moldes</h1>
+          <div class="muted">Um molde é a receita de um tipo de vídeo: estilo visual, ritmo, tipos de cena, voz e jeito de escrever.</div>
+        </div>
+        <div class="row" style="flex-wrap:wrap"><button class="btn" type="button">Criar do zero</button><button class="btn pri" type="button">Criar a partir de referência</button></div>
+      </div>
+
+      <div class="row" style="flex-wrap:wrap;justify-content:space-between">
+        <div class="segctl" role="group" aria-label="Filtro"><button type="button" class="on">Todos · 8</button><button type="button">Do canal · 2</button><button type="button">Prontos · 6</button></div>
+        <div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip">Vídeo longo</span><span class="chip">Short</span><span class="chip">Narrado</span><span class="chip">3D</span></div>
+      </div>
+
+      <section class="card" aria-label="Variedade do canal" style="border-color:#4A3A1F;background:#17150F">
+        <div class="card-h"><h2 class="h2">Variedade do canal</h2><span class="badge b-wait">recomendado: 2 a 3 moldes</span></div>
+        <div class="muted" style="font-size:13px">O Axolote Explica usa 1 molde nos últimos 41 vídeos. Canal com todos os vídeos na mesma forma é o perfil que o YouTube chama de conteúdo inautêntico e não paga. Com 2 ou 3 moldes, a Usina alterna entre eles e o Pente-fino avisa quando os últimos 10 vídeos ficam parecidos demais entre si.</div>
+        <div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip">Axolote Explica · 41 vídeos</span><span class="chip">2º molde: falta criar</span><span class="chip">3º molde: opcional</span><button class="btn sm pri" type="button">Criar o 2º molde</button></div>
+      </section>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start">
+        <div class="g3">
+          <article class="mold mine"><div class="pv" style="background:linear-gradient(135deg,#1F3B47,#2B5A5E)"><span>Axolote Explica</span></div><div class="bd"><div class="row" style="justify-content:space-between"><span class="nm">Axolote Explica</span><span class="badge b-wait">do canal</span></div><div class="dim">Mascote + fatos com número grande. 41 vídeos.</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="tag">longo</span><span class="tag">short</span><span class="tag">mascote</span></div></div></article>
+          <article class="mold mine"><div class="pv" style="background:linear-gradient(135deg,#2A2433,#4A3A5E)"><span>O Filósofo Citou</span></div><div class="bd"><div class="row" style="justify-content:space-between"><span class="nm">O Filósofo Citou</span><span class="badge b-wait">do canal</span></div><div class="dim">Citação + pintura antiga + reflexão curta.</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="tag">short</span><span class="tag">citação</span></div></div></article>
+          <article class="mold"><div class="pv" style="background:linear-gradient(135deg,#1E2A1F,#3D5236)"><span>Documentário curioso</span></div><div class="bd"><span class="nm">Documentário curioso</span><div class="dim">Imagens reais de banco, mapa, número grande.</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="tag">longo</span><span class="tag">narrado</span></div></div></article>
+          <article class="mold"><div class="pv" style="background:linear-gradient(135deg,#3B2A1F,#6E4A2E)"><span>História ilustrada</span></div><div class="bd"><span class="nm">História ilustrada</span><div class="dim">Ilustrações com movimento lento (parallax).</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="tag">longo</span><span class="tag">still-to-film</span></div></div></article>
+          <article class="mold"><div class="pv" style="background:radial-gradient(circle at 30% 40%,#3E6C8F,#132433)"><span>Explicador 3D</span></div><div class="bd"><span class="nm">Explicador 3D</span><div class="dim">Objeto 3D girando, câmera guiada, luz de estúdio.</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="tag">short</span><span class="tag">3D</span></div></div></article>
+          <article class="mold"><div class="pv" style="background:radial-gradient(circle at 60% 70%,#7A5A9E,#241A33)"><span>Bonecos em cenário 3D</span></div><div class="bd"><span class="nm">Bonecos em cenário 3D</span><div class="dim">Personagens simples num cenário com HDRI.</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="tag">short</span><span class="tag">3D</span></div></div></article>
+          <article class="mold"><div class="pv" style="background:#E9E6DF"><span style="color:#1A1A1A">Fundo branco</span></div><div class="bd"><span class="nm">Fundo branco</span><div class="dim">Desenho em traço preto, texto grande, minimalista.</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="tag">short</span><span class="tag">2D</span></div></div></article>
+          <article class="mold"><div class="pv" style="background:linear-gradient(135deg,#47302A,#8E4F3A)"><span>Lista top 5</span></div><div class="bd"><span class="nm">Lista top 5</span><div class="dim">Contagem regressiva com cartela por item.</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="tag">longo</span><span class="tag">short</span></div></div></article>
+          <article class="mold" style="border-style:dashed;align-items:center;justify-content:center;min-height:200px"><div style="text-align:center;padding:20px" class="muted"><div style="font-size:28px;color:#F2A93B">+</div>Novo molde</div></article>
+        </div>
+
+        <section class="card" aria-label="Criar molde a partir de referência">
+          <div class="card-h"><h2 class="h2">Criar a partir de referência</h2><span class="dim">passo 5 de 5</span></div>
+
+          <div class="step"><span class="sn done">1</span><div><b>Referência</b><div class="dim">3 vídeos do raio-x de @abismo.curioso</div></div></div>
+          <div class="step"><span class="sn done">2</span><div><b>Assistir e separar</b><div class="dim">Quadros e falas de cada vídeo; cada cena marcada (tipo, câmera, duração).</div><div class="row" style="gap:5px;margin-top:6px;flex-wrap:wrap"><span class="tool">Watch</span><span class="tool">R.E.A Video</span></div></div></div>
+          <div class="step"><span class="sn done">3</span><div><b>Guia do estilo</b><div class="dim">Cores, ritmo, câmera, texto na tela, voz e o que não copiar.</div></div></div>
+          <div class="step"><span class="sn done">4</span><div><b>Modelo e demo de 15 s</b><div class="dim">O guia vira um modelo animado: cada tipo de cena é uma peça que recebe texto, cor e tempo. A demo usa um tema de teste.</div><div class="row" style="gap:5px;margin-top:6px;flex-wrap:wrap"><span class="tool">Remotion · modelo do molde</span></div><div class="thumb" style="background:radial-gradient(circle at 50% 60%,#2C6F8E,#0D1B26);margin-top:8px;font-size:10px;max-width:220px">Demo · 0:15</div></div></div>
+          <div class="step"><span class="sn now">5</span><div style="display:flex;flex-direction:column;gap:9px"><b>Nota de semelhança</b>
+            <div class="trait"><span>Paleta</span><div class="bar"><span style="width:90%"></span></div><span class="num">9/10</span></div>
+            <div class="trait"><span>Ritmo dos cortes</span><div class="bar"><span style="width:70%"></span></div><span class="num">7/10</span></div>
+            <div class="trait"><span>Movimento de câmera</span><div class="bar"><span style="width:60%"></span></div><span class="num">6/10</span></div>
+            <div class="trait"><span>Texto na tela</span><div class="bar"><span style="width:80%"></span></div><span class="num">8/10</span></div>
+            <div class="dim">O crítico sugere: cortes a cada 1,8 s (hoje 2,6 s) e câmera mais lenta no começo.</div>
+            <div class="row" style="flex-wrap:wrap"><button class="btn sm" type="button">Ajustar e refazer a demo</button><button class="btn sm pri" type="button">Salvar molde</button></div>
+          </div></div>
+        </section>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">Watch · quadros + transcrição</span><span class="tool">R.E.A Video · cena a cena</span><span class="tool">Claude · guia e crítico</span><span class="tool">Remotion · modelo animado</span><span class="tool">Three.js skills</span><span class="tool">Shot Director · câmera</span><span class="tool">still-to-film · parallax</span><span class="tool">skill-creator · vira skill do canal</span>
+      </div>

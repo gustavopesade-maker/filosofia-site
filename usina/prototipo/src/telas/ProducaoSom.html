@@ -1,0 +1,81 @@
+<style>
+.tl{display:flex;flex-direction:column;gap:6px}
+.ruler{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;font:500 11px 'Space Grotesk',sans-serif;color:#7D858E}
+.ruler .tk{display:flex;justify-content:space-between}
+.trk{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center}
+.trk>b{font-size:12px;font-weight:600;color:#C9CED3}
+.lane{position:relative;height:38px;border-radius:8px;background:#0E0F11;border:1px solid #23262B;overflow:hidden}
+.blk{position:absolute;top:5px;bottom:5px;box-sizing:border-box;border-radius:5px;display:flex;align-items:center;padding:0 6px;font:600 10px Inter,sans-serif;color:#0E0F11;white-space:nowrap;overflow:hidden}
+.fx{position:absolute;top:6px;bottom:6px;width:6px;border-radius:3px;background:#55D6DE}
+.fx.off{background:transparent;border:1px dashed #7D858E}
+.fxl{position:absolute;top:50%;transform:translateY(-50%);font:600 10px Inter,sans-serif;color:#9BE7EC;white-space:nowrap}
+.fxl.off{color:#7D858E;text-decoration:line-through}
+.duck{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.tbl s{color:#7D858E}
+</style>
+<!--PRODTOP:Som-->
+
+      <div class="sg">
+        <section class="card" aria-label="Estação Som">
+          <div class="panel-h">
+            <div class="who"><span class="ag lg" style="--c:#55D6DE"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></span><div><div class="row" style="gap:8px;flex-wrap:wrap"><h2 class="h2">Som</h2><span class="badge b-live">✓ aprovado</span></div><div class="dim">Sonoplasta · trilha, efeitos e volume</div></div></div>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><a class="btn sm ghost" href="Escritorio.dc.html">Ver no Escritório</a></div>
+          </div>
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap"><div class="segctl" role="group" aria-label="Zoom da linha do tempo"><button type="button" class="on">0:00 – 1:00</button><button type="button">Vídeo inteiro</button></div><button class="btn sm" type="button"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Ouvir este trecho</button></div>
+          <div class="tl" aria-label="Linha do tempo do som">
+            <div class="ruler"><span></span><span class="tk"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span><span>1:00</span></span></div>
+            <div class="trk"><b>Voz</b><div class="lane"><span class="blk" style="left:4%;width:8%;background:#F07167">f1</span><span class="blk" style="left:13%;width:10%;background:#F07167">f2</span><span class="blk" style="left:24%;width:4%;background:#F07167">f3</span><span class="blk" style="left:31%;width:11%;background:#F07167">f4–5</span><span class="blk" style="left:46%;width:8%;background:#F07167">f6</span><span class="blk" style="left:57%;width:13%;background:#F07167">f7–8</span><span class="blk" style="left:73%;width:8%;background:#F07167">f9</span><span class="blk" style="left:84%;width:12%;background:#F07167">f10</span></div></div>
+            <div class="trk"><b>Trilha<span class="dim" style="display:block;font-weight:400;font-size:11px">abaixa na voz</span></b><div class="lane"><svg class="duck" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 L3.4 8 L4.4 25 L11.6 25 L12.6 8 L12.4 8 L13.4 25 L22.6 25 L23.6 8 L23.4 8 L24.4 25 L27.6 25 L28.6 8 L30.4 8 L31.4 25 L41.6 25 L42.6 8 L45.4 8 L46.4 25 L53.6 25 L54.6 8 L56.4 8 L57.4 25 L69.6 25 L70.6 8 L72.4 8 L73.4 25 L80.6 25 L81.6 8 L83.4 8 L84.4 25 L95.6 25 L96.6 8 L100 8 L100 38 L0 38z" fill="rgba(85,214,222,.12)"/><path d="M0 8 L3.4 8 L4.4 25 L11.6 25 L12.6 8 L12.4 8 L13.4 25 L22.6 25 L23.6 8 L23.4 8 L24.4 25 L27.6 25 L28.6 8 L30.4 8 L31.4 25 L41.6 25 L42.6 8 L45.4 8 L46.4 25 L53.6 25 L54.6 8 L56.4 8 L57.4 25 L69.6 25 L70.6 8 L72.4 8 L73.4 25 L80.6 25 L81.6 8 L83.4 8 L84.4 25 L95.6 25 L96.6 8 L100 8" fill="none" stroke="#55D6DE" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></div></div>
+            <div class="trk"><b>Efeitos</b><div class="lane"><span class="fx" style="left:1.7%"></span><span class="fxl" style="left:calc(1.7% + 10px)">bolhas</span><span class="fx off" style="left:15%"></span><span class="fxl off" style="left:calc(15% + 10px)">passos</span><span class="fx" style="left:35%"></span><span class="fxl" style="left:calc(35% + 10px)">whoosh</span><span class="fx" style="left:73%"></span><span class="fxl" style="left:calc(73% + 10px)">estalo grave</span></div></div>
+          </div>
+          <div class="g2" style="align-items:start">
+            <div class="sub" style="gap:2px">
+              <b style="font-size:13px;padding-bottom:4px">Mixagem</b>
+              <div class="kvs">
+                <div class="k"><span class="muted">Trilha</span><span>Abismo lento · Pixabay</span></div>
+                <div class="k"><span class="muted">Abaixa a trilha na voz</span><span>−18 dB</span></div>
+                <div class="k"><span class="muted">Volume final</span><span>−14 LUFS · padrão do YouTube</span></div>
+                <div class="k"><span class="muted">Efeitos no vídeo</span><span>9</span></div>
+              </div>
+            </div>
+            <div class="sub" style="gap:6px">
+              <b style="font-size:13px">Efeitos</b>
+              <table class="tbl"><thead><tr><th>Tempo</th><th>Efeito</th><th>Licença</th></tr></thead><tbody>
+                <tr><td class="num">0:01</td><td>Bolhas subindo</td><td>Freesound · CC0</td></tr>
+                <tr><td class="num"><s>0:09</s></td><td><s>Passos na areia</s> <span class="tagx">tirado por você</span></td><td><s>CC0</s></td></tr>
+                <tr><td class="num">0:21</td><td>Whoosh na troca de cena</td><td>Freesound · CC0</td></tr>
+                <tr><td class="num">0:44</td><td>Estalo grave</td><td>Pixabay</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="dim">Música própria fica para depois. Por enquanto a trilha vem de banco com licença livre.</div>
+          <div class="foot2">
+            <span class="okline">✓ Você aprovou às 14:30</span>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn sm ghost" type="button">Pedir ajuste</button><button class="btn sm ghost" type="button">Editar à mão</button><button class="btn sm" type="button">Refazer a estação</button></div>
+          </div>
+          <div class="cascade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2A93B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M4 4v6h6M20 20v-6h-6M5 15a8 8 0 0 0 14 2M19 9A8 8 0 0 0 5 7"/></svg><span>Mudar o som não mexe em voz nem em imagem. Só a Montagem é refeita.</span></div>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="Conversa com o Sonoplasta" style="padding:16px">
+            <div class="card-h"><h2 class="h2" style="font-size:15px">Conversa com o Sonoplasta</h2><a class="ask-link" href="Escritorio.dc.html">no Escritório →</a></div>
+            <div class="chatc">
+              <div class="cm me">Tira os passos, ficou engraçado demais.</div>
+              <div class="cm ag2">Tirei os passos da 0:09. Ficaram 9 efeitos no vídeo todo.<div class="act2"><span>Efeitos v2 → v3</span><button class="btn sm ghost" type="button" style="min-height:26px;padding:0 8px">Desfazer</button></div></div>
+              <div class="cm ag2">A trilha abaixa 18 dB sempre que a voz fala. Se quiser a trilha mais presente, é só pedir.</div>
+            </div>
+            <div class="ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><input type="text" aria-label="Mensagem para o Sonoplasta" placeholder="Peça uma mudança no som…"><button class="btn sm pri" type="button">Enviar</button></div>
+          </section>
+          <section class="card" aria-label="Ajustes do Sonoplasta" style="padding:16px">
+            <div class="card-h"><h2 class="h2" style="font-size:15px">Ajustes do Sonoplasta</h2><span class="dim">valem para o canal</span></div>
+            <div class="field"><span class="lbl">Quantidade de efeitos</span><div class="segctl" role="group" aria-label="Quantidade de efeitos"><button type="button">Poucos</button><button type="button" class="on">Médio</button><button type="button">Muitos</button></div></div>
+            <div class="row" style="justify-content:space-between"><span style="font-size:13px">Abaixar a trilha na voz</span><input class="input" type="text" value="−18 dB" aria-label="Ducking" style="width:80px;text-align:center"></div>
+            <div class="mini"><label class="sw"><span>Só sons com licença livre</span><input type="checkbox" checked aria-label="Só sons com licença livre"></label></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta estação:</span>
+        <span class="tool">Pixabay · Freesound</span><span class="tool">FFmpeg · mixagem</span><span class="tool">Abaixa a trilha na voz</span><span class="tool">Volume −14 LUFS</span>
+      </div>

@@ -1,0 +1,125 @@
+<style>
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk-t{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 8px}
+.day{background:#16181B;border:1px solid #262A30;border-radius:10px;padding:8px;min-height:128px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.day.past{opacity:.6}
+.day.today{border-color:#F2A93B;box-shadow:inset 0 0 0 1px #F2A93B}
+.day.drop{background:#1B1913;border-style:dashed;border-color:#F2A93B}
+.dh{display:flex;justify-content:space-between;font-size:11px;color:#7D858E;font-weight:600}
+.dh b{font:600 15px 'Space Grotesk',sans-serif;color:#ECEEF0}
+.today .dh b{color:#F2A93B}
+.it{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;padding:6px 8px;border-radius:6px;font-size:12px;line-height:1.25;min-width:0;border-left:3px solid transparent;background:#1F2328;cursor:grab}
+.it b{font:600 11px 'Space Grotesk',sans-serif;flex:none}
+.it span.t{flex-basis:100%;min-width:0}
+.it.long{font-weight:600}
+.it.air{border-left-color:#4CC38A;background:rgba(76,195,138,.10)}
+.it.sch{border-left-color:#6AA6F8;background:rgba(106,166,248,.11)}
+.it.hold{border-left-color:#8A9199;background:#22252A;color:#B7BEC5}
+.it.vaga{border:1px dashed #3A3F46;background:transparent;color:#7D858E;cursor:pointer}
+.it.next{border:1px dashed #F2A93B;color:#F7C576;background:rgba(242,169,59,.06)}
+.it.drag{box-shadow:0 8px 24px rgba(0,0,0,.5);transform:rotate(-2deg);border-left-color:#6AA6F8;background:#24364F}
+.pf{width:6px;height:6px;border-radius:50%;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#A0A7AF}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+</style>
+      <div class="card-h">
+        <div>
+          <h1 class="h1">Calendário</h1>
+          <div class="muted">Aprovados entram em ordem na próxima vaga. Arraste para trocar o dia, clique para mudar a hora.</div>
+        </div>
+        <div class="row" style="flex-wrap:wrap"><button class="btn" type="button">Regras de postagem</button><button class="btn" type="button">Conferir no YouTube</button></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.6fr));gap:14px">
+        <div class="card" style="flex-direction:row;align-items:center;gap:14px;padding:14px">
+          <div class="thumb t1" style="width:120px;flex:none;padding:6px;font-size:9px">Nunca cresce</div>
+          <div style="min-width:0"><div class="dim">Próximo a ir ao ar</div><div style="font-weight:600">Por que o axolote nunca vira adulto</div><div class="muted" style="font-size:13px">Hoje 18:00 · <span style="color:#F2A93B;font-weight:600">em 2 h</span></div></div>
+        </div>
+        <div class="card" style="padding:14px;gap:4px"><div class="dim">Agendados</div><div class="stat" style="font-size:26px">4 + 11</div><div class="dim">longos + shorts</div></div>
+        <div class="card" style="padding:14px;gap:4px"><div class="dim">Vagas livres</div><div class="stat" style="font-size:26px;color:#F2A93B">5 + 10</div><div class="dim">nas 3 semanas</div></div>
+        <div class="card" style="padding:14px;gap:4px"><div class="dim">Rascunhos TikTok</div><div class="stat" style="font-size:26px">3</div><div class="dim">publicar no celular</div></div>
+      </div>
+
+      <section class="card" aria-label="Três semanas">
+          <div class="card-h">
+            <div class="legend"><span><i style="background:#4CC38A"></i>no ar</span><span><i style="background:#6AA6F8"></i>agendado</span><span><i style="background:#8A9199"></i>segurado</span><span><i style="border:1px dashed #7D858E"></i>vaga livre</span><span><span class="pf yt" style="display:inline-block;margin-right:6px"></span>YouTube</span><span><span class="pf tt" style="display:inline-block;margin-right:6px"></span>TikTok</span></div>
+            <div class="segctl" role="group" aria-label="Visão"><button type="button" class="on">3 semanas</button><button type="button">Mês</button><button type="button">Lista</button></div>
+          </div>
+
+          <div>
+            <div class="wk-t"><b class="h2" style="font-size:14px">30 nov – 6 dez</b><span class="dim">esta semana</span></div>
+            <div class="wk">
+              <div class="day past"><div class="dh">SEG <b>30</b></div><div class="it air"><b>12:00</b><span class="t">Polvo · short 3</span></div><div class="it air long"><b>18:00</b><span class="t">Tubarão-duende</span></div></div>
+              <div class="day past"><div class="dh">TER <b>1</b></div><div class="it air"><b>12:00</b><span class="t">Duende · short 1</span></div><div class="it air"><b>20:00</b><span class="t">Duende · short 2</span></div></div>
+              <div class="day today"><div class="dh">QUA · HOJE <b>2</b></div><div class="it air"><b>12:00</b><span class="t">Duende · short 3</span></div><div class="it sch long"><span class="pf yt"></span><b>18:00</b><span class="t">Axolote adulto</span></div></div>
+              <div class="day"><div class="dh">QUI <b>3</b></div><div class="it sch"><span class="pf yt"></span><b>12:00</b><span class="t">Axolote · short 1</span></div><div class="it vaga"><b>20:00</b><span class="t">vaga short</span></div></div>
+              <div class="day drop"><div class="dh">SEX <b>4</b></div><div class="it sch"><span class="pf yt"></span><b>12:00</b><span class="t">Axolote · short 2</span></div><div class="it next long"><b>18:00</b><span class="t">o próximo aprovado entra aqui</span></div></div>
+              <div class="day"><div class="dh">SÁB <b>5</b></div><div class="it drag"><span class="pf yt"></span><b>12:00</b><span class="t">Axolote · short 3</span></div></div>
+              <div class="day"><div class="dh">DOM <b>6</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="wk-t"><b class="h2" style="font-size:14px">7 – 13 dez</b><span class="dim">próxima semana</span></div>
+            <div class="wk">
+              <div class="day"><div class="dh">SEG <b>7</b></div><div class="it sch"><span class="pf yt"></span><span class="pf tt"></span><b>12:00</b><span class="t">Coração · short 1</span></div><div class="it vaga long"><b>18:00</b><span class="t">vaga longo</span></div></div>
+              <div class="day"><div class="dh">TER <b>8</b></div><div class="it sch"><span class="pf yt"></span><span class="pf tt"></span><b>12:00</b><span class="t">Coração · short 2</span></div><div class="it vaga"><b>20:00</b><span class="t">vaga short</span></div></div>
+              <div class="day"><div class="dh">QUA <b>9</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div><div class="it hold long"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><b>18:00</b><span class="t">Polvo · data fixa</span></div></div>
+              <div class="day"><div class="dh">QUI <b>10</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div><div class="it vaga"><b>20:00</b><span class="t">vaga short</span></div></div>
+              <div class="day"><div class="dh">SEX <b>11</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div><div class="it vaga long"><b>18:00</b><span class="t">vaga longo</span></div></div>
+              <div class="day"><div class="dh">SÁB <b>12</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div></div>
+              <div class="day"><div class="dh">DOM <b>13</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="wk-t"><b class="h2" style="font-size:14px">14 – 20 dez</b><span class="dim">daqui a 2 semanas</span></div>
+            <div class="wk">
+              <div class="day"><div class="dh">SEG <b>14</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div><div class="it vaga long"><b>18:00</b><span class="t">vaga longo</span></div></div>
+              <div class="day"><div class="dh">TER <b>15</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div><div class="it vaga"><b>20:00</b><span class="t">vaga short</span></div></div>
+              <div class="day"><div class="dh">QUA <b>16</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div><div class="it vaga long"><b>18:00</b><span class="t">vaga longo</span></div></div>
+              <div class="day"><div class="dh">QUI <b>17</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div><div class="it vaga"><b>20:00</b><span class="t">vaga short</span></div></div>
+              <div class="day"><div class="dh">SEX <b>18</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div><div class="it vaga long"><b>18:00</b><span class="t">vaga longo</span></div></div>
+              <div class="day"><div class="dh">SÁB <b>19</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div></div>
+              <div class="day"><div class="dh">DOM <b>20</b></div><div class="it vaga"><b>12:00</b><span class="t">vaga short</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start">
+          <section class="card" aria-label="Item selecionado">
+            <div class="card-h"><h2 class="h2">Axolote adulto</h2><span class="badge b-sched">agendado</span></div>
+            <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start">
+            <div class="thumb t1" style="font-size:10px;padding:7px">O bicho que nunca cresce</div>
+            <div class="g2">
+              <div class="field"><label class="lbl" for="dia">Dia</label><input class="input" id="dia" type="text" value="Qua, 2 dez"></div>
+              <div class="field"><label class="lbl" for="hora">Hora</label><input class="input" id="hora" type="text" value="18:00"></div>
+            </div>
+            </div>
+            <div class="sub" style="gap:6px">
+              <div class="row" style="font-size:13px"><span class="pf yt"></span>YouTube: privado com data marcada</div>
+              <div class="row" style="font-size:13px"><span class="pf tt"></span>TikTok: só os shorts, como rascunho</div>
+            </div>
+            <div class="row" style="flex-wrap:wrap;gap:8px">
+              <button class="btn" type="button">Segurar nesta data</button>
+              <button class="btn" type="button">Trocar capa ou título</button>
+              <button class="btn ghost" type="button">Tirar do calendário</button>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Aprovados sem vaga">
+            <div class="card-h"><h2 class="h2">Aprovados sem vaga</h2><span class="dim">0</span></div>
+            <div class="dim">Quando faltar vaga, o aprovado espera aqui. Arraste para um dia ou abra uma vaga extra.</div>
+            <button class="btn sm" type="button" style="align-self:flex-start">Abrir vaga extra</button>
+          </section>
+
+          <section class="card" aria-label="Regras">
+            <h2 class="h2">Regras deste canal</h2>
+            <div class="muted" style="font-size:13px">Longo: seg, qua, sex · 18:00<br>Shorts: todo dia 12:00 + ter e qui 20:00<br>Shorts do mesmo tema: dias seguidos, depois do longo</div>
+          </section>
+        </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">YouTube Data API · agendar privado + data</span><span class="tool">TikTok Content Posting · rascunho</span><span class="tool">Conferência com o YouTube</span><span class="tool">Fuso America/Sao_Paulo</span>
+      </div>

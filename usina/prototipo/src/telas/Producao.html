@@ -1,0 +1,105 @@
+<style>
+.pgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pgs a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;border:1px solid #2A2E34;background:#111316;text-decoration:none;color:#ECEEF0;font-size:13px;font-weight:600}
+.pgs a .dim{font-weight:500}
+.pgs a.w{border-color:#4A3A1F;background:#17150F}
+.pgs a.d{border-color:#5A2F44;background:#1C1218}
+.pg{border:1px solid #2A2E34;border-radius:12px;background:#111316;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pg.w{border-color:#4A3A1F}
+.pg.d{border-color:#5A2F44}
+.pg-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pg-h b{font-size:14px}
+.oks{display:flex;flex-wrap:wrap;gap:6px}
+.safe{position:relative;aspect-ratio:9/16;width:110px;flex:none;border-radius:8px;overflow:hidden;background:linear-gradient(170deg,#10243A,#08121C)}
+.safe .zone{position:absolute;left:8%;right:20%;top:12%;bottom:22%;border:1px dashed #4CC38A;border-radius:4px}
+.safe .ui{position:absolute;right:4%;bottom:22%;display:flex;flex-direction:column;gap:6px}
+.safe .ui i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);display:block}
+.safe .txt{position:absolute;left:30%;top:40%;font:700 11px 'Space Grotesk',sans-serif;color:#FFD34D;white-space:nowrap;outline:1.5px solid #F07167;outline-offset:2px}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dec button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:11px 12px;border-radius:10px;border:1px solid #2F333A;background:#16181B;color:#ECEEF0;font:600 13px Inter,sans-serif;cursor:pointer}
+.dec button span{font-weight:400;font-size:12px;color:#A0A7AF}
+.dec button.rec{border-color:#F2A93B;background:#1B1913}
+.trail{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+</style>
+<!--PRODTOP:Pente-->
+
+      <div class="sg">
+        <section class="card" aria-label="Estação Pente-fino">
+          <div class="panel-h">
+            <div class="who"><span class="ag lg" style="--c:#FF8FB1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/></svg></span><div><div class="row" style="gap:8px;flex-wrap:wrap"><h2 class="h2">Pente-fino</h2><span class="badge b-wait"><span class="pip wait pulse"></span>esperando você</span></div><div class="dim">Inspetor · conferiu o vídeo inteiro às 15:12</div></div></div>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn sm" type="button">Corrigir o que der sozinho</button><button class="btn sm pri" type="button" aria-disabled="true" style="opacity:.55">Mandar para a Aprovação</button></div>
+          </div>
+          <div class="pgs" aria-label="Resumo do Pente-fino">
+            <a href="#g-rot">Roteiro<span class="okc">✓ ok</span></a>
+            <a class="w" href="#g-img">Imagem<span class="wc">1 aviso</span></a>
+            <a href="#g-som">Som<span class="okc">✓ ok</span></a>
+            <a class="d" href="#g-reg">Regras<span style="color:#FF8FB1">1 decisão sua</span></a>
+            <a href="#g-mon">Monetização<span class="okc">✓ ok</span></a>
+          </div>
+
+          <div class="pg d" id="g-reg">
+            <div class="pg-h"><b>Regras das plataformas</b><span class="badge" style="background:rgba(255,143,177,.14);color:#FFB3CB">decisão sua</span></div>
+            <div style="font-size:14px;line-height:1.5">A <b>cena 12</b> foi gerada por IA e parece filmagem real: o peixe andando na areia. O YouTube pede para marcar <b>"conteúdo alterado ou sintético"</b> quando algo feito por IA parece real.</div>
+            <div class="dec" role="group" aria-label="Decisão sobre a cena 12"><button class="rec" type="button">Marcar "conteúdo alterado"<span>Recomendado. Aparece um aviso na descrição do vídeo.</span></button><button type="button">Não precisa<span>Só se a cena for claramente uma ilustração.</span></button></div>
+            <div class="oks"><span class="tagx ok">✓ título bate com o vídeo</span><span class="tagx ok">✓ sem promessa de resultado</span><span class="tagx ok">✓ sem palavrão</span><span class="tagx ok">✓ não parece feito para crianças</span></div>
+          </div>
+
+          <div class="pg w" id="g-img">
+            <div class="pg-h"><b>Imagem</b><span class="badge b-wait">1 aviso · dá para corrigir sozinho</span></div>
+            <div class="row" style="align-items:flex-start;gap:14px">
+              <div class="safe" aria-label="Short 2, cena 22, com a área segura marcada"><span class="zone"></span><span class="ui"><i></i><i></i><i></i></span><span class="txt">DUAS NADADEIRAS</span></div>
+              <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+                <div style="font-size:14px;line-height:1.5"><b>Short 2, cena 22:</b> o texto "DUAS NADADEIRAS" passa da área segura. No celular, os botões de curtir e comentar ficam por cima.</div>
+                <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn sm pri" type="button">Corrigir sozinho</button><button class="btn sm ghost" type="button">Ver a cena</button><button class="btn sm ghost" type="button">Ignorar</button></div>
+                <div class="oks"><span class="tagx ok">✓ nenhuma marca d'água de banco</span><span class="tagx ok">✓ 38 cenas em 1080p</span><span class="tagx ok">✓ nada piscando rápido</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="g3" style="align-items:start">
+            <div class="pg" id="g-rot"><div class="pg-h"><b>Roteiro</b><span class="okc" style="font-weight:600">✓</span></div><div class="chk"><span class="i ok">✓</span><span>14 fatos com fonte. 1 foi corrigido na estação Roteiro.</span></div><div class="chk"><span class="i ok">✓</span><span>Gancho em 5 s, sem frases de IA.</span></div></div>
+            <div class="pg" id="g-som"><div class="pg-h"><b>Som</b><span class="okc" style="font-weight:600">✓</span></div><div class="chk"><span class="i ok">✓</span><span>−14 LUFS. Nenhuma palavra cortada.</span></div><div class="chk"><span class="i ok">✓</span><span>Trilha e 9 efeitos com licença livre.</span></div></div>
+            <div class="pg" id="g-mon"><div class="pg-h"><b>Monetização</b><span class="okc" style="font-weight:600">✓</span></div><div class="chk"><span class="i ok">✓</span><span>Repetição: 8% (limite 30%).</span></div><div class="chk"><span class="i ok">✓</span><span>Não é "conteúdo inautêntico": roteiro próprio, narração e estrutura diferente dos últimos 5.</span></div><div class="chk"><span class="i ok">✓</span><span>Seguro para anunciantes. 38 de 38 cenas com licença anotada.</span></div></div>
+          </div>
+
+          <div class="sub" style="gap:8px">
+            <b style="font-size:13px">O Pente-fino passou por todas as estações</b>
+            <div class="trail"><span class="tagx ok">Pauta ✓</span><span class="tagx ok">Roteiro ✓ · 1 fato corrigido</span><span class="tagx ok">Voz ✓ · 2 pronúncias</span><span class="tagx ok">Visual ✓</span><span class="tagx ok">Som ✓</span><span class="tagx ok">Montagem ✓</span><span class="tagx w">Final · 2 itens</span></div>
+            <div class="dim">Depois de cada estação ele faz uma conferência rápida. Aqui no fim, assiste ao vídeo inteiro.</div>
+          </div>
+
+          <div class="foot2">
+            <span class="dim" style="font-size:13px">Quando você decidir a cena 12 e o aviso da cena 22 for resolvido, o vídeo vai para a Aprovação.</span>
+            <a class="btn sm" href="Aprovacao.dc.html">Ver na Aprovação</a>
+          </div>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="Conversa com o Inspetor" style="padding:16px">
+            <div class="card-h"><h2 class="h2" style="font-size:15px">Conversa com o Inspetor</h2><a class="ask-link" href="Escritorio.dc.html">no Escritório →</a></div>
+            <div class="chatc">
+              <div class="cm ag2">Achei 2 coisas. Uma eu corrijo sozinho: o texto na borda. A outra é decisão sua: a cena 12 parece real.</div>
+              <div class="cm me">Por que a cena 12 precisa de aviso?</div>
+              <div class="cm ag2">Porque mostra um animal de verdade fazendo algo que parece filmado, e foi feito por IA. Sem a marca, se alguém denunciar, o vídeo pode perder a monetização. Com a marca, só aparece um aviso na descrição.</div>
+            </div>
+            <div class="ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><input type="text" aria-label="Mensagem para o Inspetor" placeholder="Pergunte por que ele avisou…"><button class="btn sm pri" type="button">Enviar</button></div>
+          </section>
+          <section class="card" aria-label="Ajustes do Inspetor" style="padding:16px">
+            <div class="card-h"><h2 class="h2" style="font-size:15px">Ajustes do Inspetor</h2><span class="dim">valem para o canal</span></div>
+            <div class="kvs">
+              <div class="k"><span>Roteiro</span><span class="wc" style="font-weight:600">segurar</span></div>
+              <div class="k"><span>Imagem</span><span class="muted">só avisar</span></div>
+              <div class="k"><span>Som</span><span class="muted">só avisar</span></div>
+              <div class="k"><span>Regras</span><span class="wc" style="font-weight:600">segurar</span></div>
+              <div class="k"><span>Monetização</span><span class="wc" style="font-weight:600">segurar</span></div>
+            </div>
+            <div class="dim">"Segurar" não deixa o vídeo seguir até você ver.</div>
+            <a class="ask-link" href="Configuracoes.dc.html">Todos os ajustes em Configurações →</a>
+          </section>
+        </div>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta estação:</span>
+        <span class="tool">Claude · Inspetor</span><span class="tool">Playwright · quadros e área segura</span><span class="tool">Whisper · confere a fala</span><span class="tool">FFmpeg · volume</span><span class="tool">Wikipedia · fatos</span><span class="tool">Anti-repetição</span>
+      </div>

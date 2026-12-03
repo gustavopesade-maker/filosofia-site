@@ -1,0 +1,89 @@
+<style>
+.score{font:600 46px 'Space Grotesk',sans-serif;line-height:1;color:#C9A2F2}
+.crit{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:2px 12px;align-items:center;padding:9px 0;border-top:1px solid #23262B;font-size:13px}
+.crit:first-child{border-top:0}
+.crit .bar{height:6px}.crit .bar>span{background:#C9A2F2}
+.crit .note{grid-column:1/4;color:#7D858E;font-size:12px}
+.crit .v{text-align:right;font-weight:600}
+.idea{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #23262B}
+.idea:first-of-type{border-top:0}
+.idea .s{font:600 17px 'Space Grotesk',sans-serif;color:#C9A2F2}
+.idea.held .s{color:#7D858E}
+.idea b{font-size:13px;font-weight:600}
+.capa{aspect-ratio:16/9;border-radius:9px;background:linear-gradient(160deg,#10243A,#0A1420);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px;box-sizing:border-box}
+.capa .tx{font:700 22px 'Space Grotesk',sans-serif;color:#FFD34D;letter-spacing:.01em;position:relative}
+</style>
+<!--PRODTOP:Pauta-->
+
+      <div class="sg">
+        <section class="card" aria-label="Estação Pauta">
+          <div class="panel-h">
+            <div class="who"><span class="ag lg" style="--c:#C9A2F2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><div class="row" style="gap:8px;flex-wrap:wrap"><h2 class="h2">Pauta</h2><span class="badge b-live">✓ aprovada</span></div><div class="dim">Pauteiro · escolhe o tema, o ângulo e a embalagem</div></div></div>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><a class="btn sm ghost" href="Escritorio.dc.html">Ver no Escritório</a></div>
+          </div>
+          <div class="g2" style="align-items:start">
+            <div class="sub" style="gap:12px">
+              <span class="lbl">Tema escolhido</span>
+              <b style="font-size:17px;font-family:'Space Grotesk',sans-serif">O peixe que anda no fundo do mar</b>
+              <div class="muted" style="font-size:13px"><b style="color:#ECEEF0">Ângulo:</b> ele usa as nadadeiras como pernas. Mostrar como ele anda e por que andar gasta menos energia do que nadar, lá embaixo.</div>
+              <div class="hr"></div>
+              <span class="lbl">Título provisório</span>
+              <div style="font-size:15px;font-weight:600">Esse peixe anda. E não é piada.</div>
+              <span class="lbl">Ideia de capa</span>
+              <div class="capa"><svg viewBox="0 0 200 110" style="position:absolute;right:6%;top:12%;width:62%" aria-hidden="true"><ellipse cx="96" cy="52" rx="54" ry="26" fill="#C46A4F"/><path d="M148 52l34-20v40z" fill="#A9563F"/><circle cx="64" cy="44" r="6" fill="#FFF"/><circle cx="62" cy="44" r="3" fill="#111"/><path d="M80 74l-10 24M84 75l2 24M112 74l8 24M116 75l20 20" stroke="#A9563F" stroke-width="7" stroke-linecap="round"/><path d="M40 98h150" stroke="#2C4B66" stroke-width="3"/></svg><span class="tx">ELE ANDA</span></div>
+              <div class="dim">O Pauteiro pensa título e capa antes do roteiro. Se não dá para vender a ideia numa frase, ela volta para o banco.</div>
+            </div>
+            <div class="sub" style="gap:6px">
+              <div class="row" style="justify-content:space-between;align-items:flex-end"><div><span class="lbl">Nota do tema</span><div class="dim">média dos critérios abaixo</div></div><span class="score">8,6</span></div>
+              <div>
+                <div class="crit"><span>Procura</span><span class="bar"><span style="width:90%"></span></span><span class="v">9</span><span class="note">buscas por "peixe que anda" subindo nos últimos 90 dias</span></div>
+                <div class="crit"><span>Prova de que funciona</span><span class="bar"><span style="width:95%"></span></span><span class="v">9,5</span><span class="note">@abismo.curioso fez 6,2× a média dele com um tema parecido</span></div>
+                <div class="crit"><span>Combina com o canal</span><span class="bar"><span style="width:90%"></span></span><span class="v">9</span><span class="note">bichos do fundo do mar são seus 3 vídeos mais vistos</span></div>
+                <div class="crit"><span>Pouca concorrência</span><span class="bar"><span style="width:70%"></span></span><span class="v">7</span><span class="note">11 vídeos grandes no último ano, nenhum em português</span></div>
+                <div class="crit"><span>Rende shorts</span><span class="bar"><span style="width:80%"></span></span><span class="v">8</span><span class="note">3 cortes claros: o passo, o "cotovelo", a boca</span></div>
+                <div class="crit"><span>Risco de monetização</span><span class="okc" style="font-weight:600">baixo</span><span class="v okc">✓</span><span class="note">sem tema sensível; fatos fáceis de checar</span></div>
+                <div class="crit"><span>Já fizemos?</span><span class="okc" style="font-weight:600">8% parecido</span><span class="v okc">✓</span><span class="note">com "O peixe-bolha não é feio" (fev). Limite: 30%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub" style="gap:4px">
+            <div class="card-h" style="padding-bottom:6px"><div><b style="font-size:14px">Outras ideias do banco</b><div class="dim">o Pauteiro dá nota a tudo que entra, de onde vier</div></div><button class="btn sm" type="button">Pedir mais ideias</button></div>
+            <div class="idea"><span class="s">8,1</span><div><b>A lula-vampiro não é vampira</b><div class="dim">veio de: Em alta · YouTube</div></div><span class="tagx ok">0% repetido</span><button class="btn sm ghost" type="button">Usar esta</button></div>
+            <div class="idea"><span class="s">7,8</span><div><b>O peixe que enxerga sem luz nenhuma</b><div class="dim">veio de: Raio-x de @abismo.curioso</div></div><span class="tagx ok">5% repetido</span><button class="btn sm ghost" type="button">Usar esta</button></div>
+            <div class="idea"><span class="s">7,4</span><div><b>Por que o polvo tem três corações</b><div class="dim">veio de: você · anotado pelo celular</div></div><span class="tagx w">vira short do polvo?</span><button class="btn sm ghost" type="button">Usar esta</button></div>
+            <div class="idea held"><span class="s">6,9</span><div><b>Os bichos que quase não envelhecem</b><div class="dim">veio de: Reddit · 72% parecido com "O tubarão que vive 400 anos"</div></div><span class="tagx r">segurada · 72%</span><button class="btn sm ghost" type="button">Ver o parecido</button></div>
+            <div class="dim" style="padding-top:6px">Acima de 30% parecido com um vídeo do canal, a ideia fica segurada. O YouTube não paga vídeos quase iguais em série.</div>
+          </div>
+          <div class="foot2">
+            <span class="okline">✓ Você aprovou às 11:02</span>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn sm ghost" type="button">Pedir ajuste</button><button class="btn sm ghost" type="button">Editar à mão</button><button class="btn sm" type="button">Refazer a estação</button></div>
+          </div>
+          <div class="cascade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2A93B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M4 4v6h6M20 20v-6h-6M5 15a8 8 0 0 0 14 2M19 9A8 8 0 0 0 5 7"/></svg><span>Mudar a pauta depois de aprovada refaz tudo que vem depois. A Usina avisa o custo antes: hoje seriam 38 frases de voz e 38 cenas.</span></div>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="Conversa com o Pauteiro" style="padding:16px">
+            <div class="card-h"><h2 class="h2" style="font-size:15px">Conversa com o Pauteiro</h2><a class="ask-link" href="Escritorio.dc.html">no Escritório →</a></div>
+            <div class="chatc">
+              <div class="cm me">Tem bicho do fundo do mar que ninguém fez em português?</div>
+              <div class="cm ag2">Achei três. O melhor é o peixe que anda: deu 6,2× num canal gringo e não tem vídeo grande em português. Os outros dois foram para o banco.</div>
+              <div class="cm me">Troca o título, tá com cara de clickbait.</div>
+              <div class="cm ag2">Troquei "Você NÃO vai acreditar nesse peixe" por "Esse peixe anda. E não é piada." Agora ele promete só o que o vídeo mostra.<div class="act2"><span>Título v1 → v2</span><button class="btn sm ghost" type="button" style="min-height:26px;padding:0 8px">Desfazer</button></div></div>
+            </div>
+            <div class="ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><input type="text" aria-label="Mensagem para o Pauteiro" placeholder="Peça ideias, troque o ângulo…"><button class="btn sm pri" type="button">Enviar</button></div>
+          </section>
+          <section class="card" aria-label="Ajustes do Pauteiro" style="padding:16px">
+            <div class="card-h"><h2 class="h2" style="font-size:15px">Ajustes do Pauteiro</h2><span class="dim">valem para o canal</span></div>
+            <span class="lbl">De onde vêm as ideias</span>
+            <div class="mini"><label class="sw"><span>Em alta (YouTube e TikTok)</span><input type="checkbox" checked aria-label="Em alta (YouTube e TikTok)"></label><label class="sw"><span>Raio-x dos perfis de referência</span><input type="checkbox" checked aria-label="Raio-x dos perfis de referência"></label><label class="sw"><span>Seu banco de ideias</span><input type="checkbox" checked aria-label="Seu banco de ideias"></label><label class="sw"><span>Reddit</span><input type="checkbox" checked aria-label="Reddit"></label><label class="sw"><span>Wikipedia · datas do dia</span><input type="checkbox" aria-label="Wikipedia · datas do dia"></label></div>
+            <div class="row" style="justify-content:space-between"><span style="font-size:13px">Segurar se parecer mais de</span><input class="input" type="text" value="30%" aria-label="Limite de repetição" style="width:70px;text-align:center"></div>
+            <div class="row" style="justify-content:space-between"><span style="font-size:13px">Ideias novas por semana</span><input class="input" type="text" value="10" aria-label="Ideias por semana" style="width:70px;text-align:center"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta estação:</span>
+        <span class="tool">Claude · Pauteiro</span><span class="tool">Skill de pauta (compilada de skills de outliers)</span><span class="tool">YouTube Data API · busca</span><span class="tool">Banco de ideias</span><span class="tool">Anti-repetição</span>
+      </div>

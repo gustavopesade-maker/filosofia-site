@@ -1,0 +1,147 @@
+/* ===== Moldura do app: uma página só, tema escuro fixo ===== */
+:root{color-scheme:dark;--bg:#0E0F11;--side:#111316;--line:#24272C;--fg:#ECEEF0;--accent:#F2A93B}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.app{min-height:100vh;min-height:100dvh}
+.scr{display:flex;flex-direction:column;gap:22px;min-width:0}
+.scr[hidden],[hidden]{display:none!important}
+.app.full{min-height:100vh;min-height:100dvh}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.menu-btn{display:none}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(5,6,8,.6)}
+.tblw{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tblw>.tbl{min-width:520px}
+img,svg{max-width:100%}
+
+/* desktop: o menu fica parado enquanto a tela rola */
+@media (min-width:901px){
+  .app{flex-wrap:nowrap}
+  .side{position:sticky;top:0;align-self:flex-start;height:100vh;height:100dvh;overflow-y:auto;flex:0 0 232px;max-width:232px}
+  .main{flex:1 1 auto}
+}
+
+/* ===== tablet e celular ===== */
+@media (max-width:900px){
+  .app{display:block}
+  .menu-btn{display:inline-flex;flex:none}
+  .side{position:fixed;z-index:80;top:0;bottom:0;left:0;width:min(300px,86vw);max-width:none;overflow-y:auto;
+    padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(14px,env(safe-area-inset-left,0px));
+    transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;box-shadow:none}
+  .app.menu-open .side{transform:none;visibility:visible;transition:transform .22s ease;box-shadow:12px 0 40px rgba(0,0,0,.5)}
+  .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;flex-wrap:nowrap;gap:8px;
+    padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+  .top-l,.top-r{flex-wrap:nowrap;gap:8px;min-width:0}
+  .top-l{flex:1 1 auto}
+  .top-l .chip,.top-r .search{display:none}
+  .chan{min-width:0;min-height:40px;padding:0 10px 0 4px;gap:8px}
+  .chan .chan-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .chan svg{flex:none}
+  .top-r .office .t,.top-r .novo .t{display:none}
+  .top-r .office{padding:0 10px;gap:6px}
+  .top-r .novo{width:40px;padding:0}
+  .content{padding:18px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));gap:18px}
+  .scr{gap:18px}
+  .foot{padding:4px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sg{grid-template-columns:minmax(0,1fr)}
+  .content [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+  .app.full [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+  /* linha das 7 estações e temas: rolam de lado */
+  .line{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .line .st{flex:0 0 156px;scroll-snap-align:start}
+  .st::after{display:none}
+  .temas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .tema{flex:0 0 auto;max-width:240px}
+  .modebar .segctl{max-width:100%;overflow-x:auto}
+  .segctl button{white-space:nowrap}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tab{white-space:nowrap;flex:none}
+}
+@media (max-width:640px){
+  .h1{font-size:23px}
+  .card{padding:16px;border-radius:13px}
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .stat{font-size:28px}
+  .top-r .avisos{display:none}
+  .cm{max-width:100%}
+  .behind{padding:10px 12px}
+}
+@media (max-width:380px){
+  .chan .chan-n{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .side{transition:none!important}
+}
+
+/* ===== ajustes por tela no celular ===== */
+@media (max-width:900px){
+  .modebar .segctl{display:flex;width:100%;overflow:visible}
+  .modebar .segctl button{flex:1 1 0;white-space:normal;line-height:1.2;padding:6px 8px;min-height:40px}
+  #scr-Producao .pgs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #scr-Conexoes .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #scr-Historico .hsum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #scr-Historico .hrow{grid-template-columns:46px 34px minmax(0,1fr);row-gap:8px}
+  #scr-Historico .hrow>:nth-child(n+4){grid-column:3/-1;justify-self:start}
+  #scr-Historico .hrow>:nth-child(5):empty{display:none}
+  #scr-Historico .hrow .acts{justify-content:flex-start!important;flex-wrap:wrap}
+  #scr-Historico .hfilt .input{min-width:0;flex:1 1 150px}
+  #scr-Escritorio .owrap{grid-template-columns:minmax(0,1fr);padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));gap:16px}
+  #scr-Escritorio .otop{padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));gap:10px}
+}
+@media (max-width:640px){
+  .scr .row{flex-wrap:wrap}
+  .tagx{white-space:normal}
+  #scr-Conexoes .net{grid-template-columns:auto minmax(0,1fr)}
+  #scr-Conexoes .net>:nth-child(3){grid-column:2/-1;justify-self:start}
+  #scr-Assistente .msg{max-width:100%}
+  #scr-Assistente .ba{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  #scr-Assistente .bubble{min-width:0}
+  #scr-Assistente .act-h{flex-wrap:wrap}
+  #scr-Assistente .act-h .r{margin-left:0}
+}
+@media (max-width:900px){
+  #scr-Escritorio .floor{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #scr-Escritorio .floor>svg{min-width:760px;display:block}
+}
+@media (max-width:640px){
+  #scr-Main .content [style*="repeat(4"],#scr-Main [style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .steps.s7 .lab{display:none}
+  .steps.s7 .lab.now{display:block;white-space:nowrap}
+  .steps.s7>:nth-child(n+5) .lab.now{direction:rtl;text-align:right}
+}
+@media (max-width:900px){
+  #scr-NovoTema .nt{grid-template-columns:minmax(0,1fr)}
+  #scr-Calendario div:has(> .wk){overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  #scr-Calendario .wk{min-width:620px}
+  #scr-ProducaoSom .tl{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  #scr-ProducaoSom .tl>.ruler,#scr-ProducaoSom .tl>.trk{min-width:620px}
+}
+@media (max-width:640px){
+  #scr-NovoTema .opt2,#scr-NovoTema .opt3{grid-template-columns:minmax(0,1fr)}
+  #scr-NovoTema .file{grid-template-columns:36px minmax(0,1fr) 32px;row-gap:6px}
+  #scr-NovoTema .file>select{grid-column:2/3;grid-row:2}
+  #scr-NovoTema .file>.x{grid-column:3;grid-row:1}
+  #scr-ProducaoVoz .fr{grid-template-columns:28px 26px minmax(0,1fr) auto;row-gap:6px}
+  #scr-ProducaoVoz .fr>svg{display:none}
+  #scr-ProducaoVoz .fr>button.btn,#scr-ProducaoVoz .fr>:last-child:not(.note){grid-column:3/-1;justify-self:start}
+  #scr-ProducaoVoz .fr .note{grid-column:3/-1}
+  #scr-ProducaoVisual .vg{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .segctl{display:flex;max-width:100%;width:max-content}
+  .segctl button{flex:1 1 auto;white-space:normal;line-height:1.2;padding:6px 10px}
+  #scr-ProducaoRoteiro .scn{grid-template-columns:30px 44px minmax(0,1fr);row-gap:6px}
+  #scr-ProducaoRoteiro .scn>:nth-child(4){grid-column:3/-1;justify-self:start}
+  #scr-ProducaoMontagem [style*="1fr) 150px"]>:nth-child(2){width:100%;max-width:190px;justify-self:center}
+  #scr-RaioX .pf-h{grid-template-columns:auto minmax(0,1fr);gap:14px}
+  #scr-RaioX .pf-h>:nth-child(3){grid-column:1/-1}
+  #scr-RaioX [style*="min-width:320px"]{min-width:0!important}
+  #scr-MeuCanal .diag{grid-template-columns:minmax(0,1fr)}
+  #scr-NovoTema .pscore{flex-wrap:wrap}
+  #scr-NovoTema .pscore>div{flex:1 1 180px}
+}
+@media (max-width:640px){
+  #scr-NovoTema .fpan .g2,#scr-Configuracoes .fpan .g2{grid-template-columns:minmax(0,1fr)}
+}

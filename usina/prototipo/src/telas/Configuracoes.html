@@ -1,0 +1,128 @@
+<style>
+.ban{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(240,113,103,.10);border:1px solid rgba(240,113,103,.3);color:#F6A19A;font-size:12px}
+.perm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #23262B}
+.perm:first-of-type{border-top:0}
+.perm .dim{font-size:12px}
+.locked{font-size:12px;color:#F7C576;display:inline-flex;align-items:center;gap:6px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #23262B;font-size:13px}
+.rule:first-of-type{border-top:0}
+.soon{opacity:.6}
+.pgr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #23262B}
+.pgr:first-child{border-top:0}
+.pgr .segctl button{min-height:30px;padding:0 10px;font-size:12px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.rgrid .ck input{width:15px;height:15px}
+.mopts{display:flex;flex-direction:column;gap:8px}
+.mopt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #2F333A;border-radius:10px;background:#111316;cursor:pointer}
+.mopt.on{border-color:#F2A93B;background:#1B1913}
+.mopt input{accent-color:#F2A93B;width:16px;height:16px;margin:2px 0 0;flex:none}
+.mopt b{display:block;font-size:13px}
+.fpan{display:flex;flex-direction:column;gap:12px}
+[hidden]{display:none!important}
+</style>
+      <div class="card-h">
+        <div>
+          <h1 class="h1">Configurações</h1>
+          <div class="muted">Valem só para o canal selecionado: O Axolote Explica. Redes e chaves ficam em <a class="ask-link" href="Conexoes.dc.html">Conexões</a>; narrador em <a class="ask-link" href="Voz.dc.html">Voz</a>.</div>
+        </div>
+      </div>
+
+      <div class="g2" style="align-items:start">
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="O que o canal produz">
+            <div class="card-h"><h2 class="h2">O que o canal produz</h2><span class="dim">padrão para temas novos</span></div>
+            <div class="mopts" role="radiogroup" aria-label="O que o canal produz">
+              <label class="mopt on"><input type="radio" name="fmt" checked aria-controls="cf-ls"><span><b>Longo + shorts</b><span class="dim">Um vídeo longo por tema e shorts tirados dele.</span></span></label>
+              <label class="mopt"><input type="radio" name="fmt" aria-controls="cf-ss"><span><b>Só shorts</b><span class="dim">Só vídeos verticais curtos. Canal só de TikTok já começa assim.</span></span></label>
+              <label class="mopt"><input type="radio" name="fmt" aria-controls="cf-sl"><span><b>Só longo</b><span class="dim">Só o vídeo longo, sem shorts.</span></span></label>
+            </div>
+            <div class="fpan" id="cf-ls">
+              <div class="g2">
+                <div class="field"><label class="lbl" for="cdl">Duração do longo</label><select class="input select" id="cdl"><option>8 a 10 minutos</option></select></div>
+                <div class="field"><label class="lbl" for="cns">Shorts por tema</label><select class="input select" id="cns"><option>3 shorts</option></select></div>
+              </div>
+            </div>
+            <div class="fpan" id="cf-ss" hidden>
+              <div class="g2">
+                <div class="field"><label class="lbl" for="cns2">Shorts por tema</label><select class="input select" id="cns2"><option>3 shorts</option></select></div>
+                <div class="field"><label class="lbl" for="cds2">Duração de cada</label><select class="input select" id="cds2"><option>30 a 45 segundos</option></select></div>
+              </div>
+              <div class="field"><span class="lbl">Como os shorts se ligam</span><div class="segctl" role="group" aria-label="Como os shorts se ligam"><button type="button" class="on">Soltos</button><button type="button">Série: Parte 1, 2, 3</button></div></div>
+            </div>
+            <div class="fpan" id="cf-sl" hidden>
+              <div class="field"><label class="lbl" for="cdl3">Duração do longo</label><select class="input select" id="cdl3"><option>8 a 10 minutos</option></select></div>
+            </div>
+            <div class="dim">Cada tema pode mudar isso no Novo tema. Com só shorts, a Usina pula o que é do longo: capa grande, capítulos e vagas de longo no calendário.</div>
+          </section>
+
+          <section class="card" aria-label="Modo de parada padrão">
+            <div class="card-h"><h2 class="h2">Onde a produção para</h2><span class="dim">padrão para temas novos</span></div>
+            <div class="mopts" role="radiogroup" aria-label="Modo de parada padrão">
+              <label class="mopt"><input type="radio" name="modo"><span><b>Automático</b><span class="dim">Para só no fim, na Aprovação.</span></span></label>
+              <label class="mopt on"><input type="radio" name="modo" checked><span><b>Revisar o principal</b><span class="dim">Para na Pauta e no Roteiro.</span></span></label>
+              <label class="mopt"><input type="radio" name="modo"><span><b>Controle total</b><span class="dim">Para em todas as 7 estações.</span></span></label>
+            </div>
+            <div class="dim">Dá para trocar em cada tema, até no meio da produção. O Pente-fino segura sozinho se achar problema sério.</div>
+          </section>
+
+          <section class="card" aria-label="Postagem">
+            <h2 class="h2">Horários de postagem</h2>
+            <div class="g2">
+              <div class="field" data-quando="cf-ls cf-sl"><span class="lbl">Vídeo longo</span><input class="input" type="text" value="Seg, Qua, Sex · 18:00" aria-label="Horário do vídeo longo"></div>
+              <div class="field" data-quando="cf-ls cf-ss"><span class="lbl">Shorts</span><input class="input" type="text" value="Todo dia 12:00 · Ter, Qui 20:00" aria-label="Horário dos shorts"></div>
+            </div>
+            <div class="field"><label class="lbl" for="fuso">Fuso</label><select class="input select" id="fuso"><option>São Paulo (UTC−3)</option></select></div>
+            <label class="sw" data-quando="cf-ls"><input type="checkbox" checked>Shorts do mesmo tema em dias seguidos, depois do longo</label>
+            <label class="sw" data-quando="cf-ss" hidden><input type="checkbox" checked>Partes de uma série em dias seguidos, na ordem</label>
+            <label class="sw"><input type="checkbox" checked>Aprovado entra sozinho na próxima vaga</label>
+          </section>
+
+          <section class="card" aria-label="Assistente">
+            <div class="card-h"><h2 class="h2">O que o Assistente faz sozinho</h2><span class="dim">tudo fica no histórico, com desfazer</span></div>
+            <div>
+              <div class="perm"><div><b style="font-size:13px">Editar roteiro e refazer cenas</b><div class="dim">só antes da aprovação</div></div><label class="sw"><input type="checkbox" checked aria-label="Editar roteiro e refazer cenas"></label></div>
+              <div class="perm"><div><b style="font-size:13px">Mover itens no calendário</b><div class="dim">dentro das vagas de postagem</div></div><label class="sw"><input type="checkbox" checked aria-label="Mover itens no calendário"></label></div>
+              <div class="perm"><div><b style="font-size:13px">Criar e mudar moldes</b><div class="dim">desligado: ele sugere e você aceita</div></div><label class="sw"><input type="checkbox" aria-label="Criar e mudar moldes"></label></div>
+              <div class="perm"><div><b style="font-size:13px">Gastar crédito pago</b><div class="dim">até o teto abaixo, pedindo OK a cada vez</div></div><span class="locked">pede OK</span></div>
+              <div class="perm"><div><b style="font-size:13px">Publicar, agendar ou apagar</b></div><span class="locked"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>sempre pede OK</span></div>
+            </div>
+            <div class="field"><label class="lbl" for="teto">Teto de gasto por mês</label><input class="input" id="teto" type="text" value="US$ 10,00" style="max-width:180px"></div>
+          </section>
+
+        </div>
+
+        <section class="card" aria-label="Pente-fino">
+          <div class="card-h"><div class="row" style="gap:10px"><span class="ag" style="--c:#FF8FB1;width:30px;height:30px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/></svg></span><h2 class="h2">Pente-fino</h2></div><a class="ask-link" href="Producao.dc.html">Ver um exemplo →</a></div>
+          <div class="muted" style="font-size:13px">O Inspetor confere depois de cada estação e assiste ao vídeo inteiro no fim. Para cada grupo, escolha se ele só avisa ou se segura o vídeo até você ver.</div>
+          <div>
+            <div class="pgr"><div><b style="font-size:13px">Roteiro</b><div class="dim">fatos com fonte, gancho, frases de IA</div></div><div class="segctl" role="group" aria-label="O que fazer em Roteiro"><button type="button">Só avisar</button><button type="button" class="on">Segurar</button></div></div>
+            <div class="pgr"><div><b style="font-size:13px">Imagem</b><div class="dim">área segura, marca d’água, qualidade, nada piscando</div></div><div class="segctl" role="group" aria-label="O que fazer em Imagem"><button type="button" class="on">Só avisar</button><button type="button">Segurar</button></div></div>
+            <div class="pgr"><div><b style="font-size:13px">Som</b><div class="dim">volume, palavras cortadas, licença</div></div><div class="segctl" role="group" aria-label="O que fazer em Som"><button type="button" class="on">Só avisar</button><button type="button">Segurar</button></div></div>
+            <div class="pgr"><div><b style="font-size:13px">Regras das plataformas</b><div class="dim">YouTube e TikTok · 8 itens abaixo</div></div><div class="segctl" role="group" aria-label="O que fazer em Regras das plataformas"><button type="button">Só avisar</button><button type="button" class="on">Segurar</button></div></div>
+            <div class="pgr"><div><b style="font-size:13px">Monetização</b><div class="dim">repetição, conteúdo inautêntico, anunciantes, direitos</div></div><div class="segctl" role="group" aria-label="O que fazer em Monetização"><button type="button">Só avisar</button><button type="button" class="on">Segurar</button></div></div>
+          </div>
+          <div class="sub" style="gap:8px">
+            <b style="font-size:13px">O que ele confere em Regras</b>
+            <div class="rgrid"><label class="ck" style="font-size:12px;color:#C9CED3"><input type="checkbox" checked>Marca de conteúdo alterado ou feito com IA quando parece real</label><label class="ck" style="font-size:12px;color:#C9CED3"><input type="checkbox" checked>Promessa de dinheiro, cura ou resultado garantido</label><label class="ck" style="font-size:12px;color:#C9CED3"><input type="checkbox" checked>Título ou capa que promete o que o vídeo não mostra</label><label class="ck" style="font-size:12px;color:#C9CED3"><input type="checkbox" checked>Palavrão nos primeiros segundos</label><label class="ck" style="font-size:12px;color:#C9CED3"><input type="checkbox" checked>Temas sensíveis: saúde, tragédias, violência</label><label class="ck" style="font-size:12px;color:#C9CED3"><input type="checkbox" checked>Trechos de outros canais sem crédito ou sem comentário seu</label><label class="ck" style="font-size:12px;color:#C9CED3"><input type="checkbox" checked>Música com direitos autorais</label><label class="ck" style="font-size:12px;color:#C9CED3"><input type="checkbox" checked>Vídeo que parece feito para crianças</label></div>
+          </div>
+          <div class="sub" style="gap:10px">
+            <b style="font-size:13px">Anti-repetição</b>
+            <div class="muted" style="font-size:13px">O YouTube não paga por vídeos em massa quase iguais. A Usina compara cada tema e cada roteiro com os anteriores do canal.</div>
+            <div class="row" style="flex-wrap:wrap"><span style="font-size:13px">Segurar se ficar mais de</span><input class="input" type="text" value="30%" aria-label="Limite de semelhança" style="width:76px;text-align:center"><span style="font-size:13px">parecido com outro</span></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Anti-slop">
+        <div class="card-h"><h2 class="h2">Regras anti-slop</h2><div class="segctl" role="group" aria-label="Rigor"><button type="button">Leve</button><button type="button" class="on">Rígido</button></div></div>
+        <div class="muted" style="font-size:13px">Frases e vícios de texto de IA que o roteiro nunca pode ter. O Roteirista evita e o Pente-fino confere.</div>
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+          <span class="ban">"Mas o que poucos sabem…" ✕</span><span class="ban">"Prepare-se para…" ✕</span><span class="ban">"Neste vídeo vamos…" ✕</span><span class="ban">"Incrível, não é?" ✕</span><span class="ban">"No mundo de hoje…" ✕</span><span class="ban">3 adjetivos seguidos ✕</span><span class="ban">pergunta retórica no fim de todo bloco ✕</span>
+        </div>
+        <div class="row" style="flex-wrap:wrap"><input class="input" type="text" placeholder="Nova frase ou vício para proibir" aria-label="Nova regra" style="flex:1;min-width:240px"><button class="btn" type="button">Adicionar</button></div>
+      </section>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">Formato do canal</span><span class="tool">Calendário · vagas</span><span class="tool">Permissões do Assistente</span><span class="tool">Pente-fino · Inspetor</span><span class="tool">Anti-repetição · compara temas e roteiros</span><span class="tool">Modo de parada</span><span class="tool">Anti-slop</span>
+      </div>

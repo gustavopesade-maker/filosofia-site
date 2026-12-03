@@ -1,0 +1,106 @@
+<style>
+.q{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid #2A2E34;background:#16181B;text-decoration:none;color:#ECEEF0;min-width:0}
+.q.on{border-color:#F2A93B;background:#1B1913}
+.player{position:relative;aspect-ratio:16/9;border-radius:12px;background:#1F3B47;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.player .cap{position:absolute;left:24px;bottom:56px;font:700 34px 'Space Grotesk',sans-serif;text-transform:uppercase;color:#FFFFFF;max-width:60%;line-height:1.05}
+.play{width:64px;height:64px;border-radius:50%;background:rgba(14,15,17,.7);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;color:#FFFFFF;cursor:pointer}
+.tl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;font:600 12px 'Space Grotesk',sans-serif;color:#E5E8EB}
+.tl .track{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.25)}
+.tl .track span{display:block;width:28%;height:100%;background:#F2A93B;border-radius:3px}
+.vert{height:220px;aspect-ratio:9/16;border-radius:10px;display:flex;align-items:flex-end;padding:10px;box-sizing:border-box;font:700 12px 'Space Grotesk',sans-serif;color:#FFFFFF;text-transform:uppercase;line-height:1.1}
+.capa{display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.capa input{position:absolute;opacity:0}
+.capa .thumb{outline:2px solid transparent;outline-offset:2px}
+.capa input:checked + .thumb{outline-color:#F2A93B}
+.capa input:focus-visible + .thumb{outline-color:#FFFFFF}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #2A2E34;border-radius:10px;cursor:pointer}
+.opt input{accent-color:#F2A93B;margin-top:3px}
+.chk{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ok{color:#4CC38A}.warn{color:#F2A93B}
+.pfr{display:grid;grid-template-columns:16px 96px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid #23262B;font-size:13px}
+.pfr:first-child{border-top:0}
+.pfr .muted{font-size:12px}
+</style>
+      <div class="card-h">
+        <div>
+          <h1 class="h1">Aprovação</h1>
+          <div class="muted">Assista, escolha capa e título, e aprove. O pacote entra sozinho na próxima vaga do calendário.</div>
+        </div>
+      </div>
+
+      <div class="g3" role="list" aria-label="Esperando seu OK">
+        <a class="q on" role="listitem" href="Aprovacao.dc.html"><div class="thumb t2" style="width:96px;padding:6px;font-size:9px;flex:none">Coração que volta</div><div style="min-width:0"><div style="font-weight:600">O animal que regenera o coração</div><div class="dim">1 longo + 3 shorts · pente-fino ok</div></div></a>
+        <a class="q" role="listitem" href="Aprovacao.dc.html"><div class="thumb t3" style="width:96px;padding:6px;font-size:9px;flex:none">400 anos</div><div style="min-width:0"><div style="font-weight:600">O tubarão que vive 400 anos</div><div class="dim warn">1 aviso do Pente-fino</div></div></a>
+        <a class="q" role="listitem" href="Aprovacao.dc.html"><div class="thumb t4" style="width:96px;padding:6px;font-size:9px;flex:none">Sem cérebro</div><div style="min-width:0"><div style="font-weight:600">A água-viva que não tem cérebro</div><div class="dim">1 longo + 3 shorts · pente-fino ok</div></div></a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="Assistir">
+            <div class="tabs" role="tablist" aria-label="Peças">
+              <a class="tab on" href="Aprovacao.dc.html">Vídeo longo · 8:55</a><a class="tab" href="Aprovacao.dc.html">Short 1</a><a class="tab" href="Aprovacao.dc.html">Short 2</a><a class="tab" href="Aprovacao.dc.html">Short 3</a>
+            </div>
+            <div class="player t2" style="background:#47302A">
+              <div class="cap">O coração que volta a crescer</div>
+              <button class="play" type="button" aria-label="Assistir"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+              <div class="tl"><span>2:31</span><div class="track"><span></span></div><span>8:55</span></div>
+            </div>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip">1080p · 30 fps</span><span class="chip">legendas embutidas</span><span class="chip">música −18 dB sob a voz</span><span class="chip">41 cenas</span></div>
+          </section>
+
+          <section class="card" aria-label="Os 3 shorts">
+            <div class="card-h"><h2 class="h2">Os 3 shorts deste tema</h2>
+              <div class="segctl" role="group" aria-label="Versão"><button type="button" class="on">YouTube</button><button type="button">TikTok</button></div>
+            </div>
+            <div class="g3">
+              <div style="display:flex;flex-direction:column;gap:8px"><div class="vert" style="background:#5A3127">Ele regenera o coração em 60 dias</div><div style="font-weight:600;font-size:13px">Short 1 · 0:48</div><div class="dim">gancho próprio · reusa 0:00–0:40 do longo</div></div>
+              <div style="display:flex;flex-direction:column;gap:8px"><div class="vert" style="background:#3E2A47">Por que a gente não consegue?</div><div style="font-weight:600;font-size:13px">Short 2 · 0:55</div><div class="dim">reusa a comparação com humanos</div></div>
+              <div style="display:flex;flex-direction:column;gap:8px"><div class="vert" style="background:#27433E">O segredo está nas células</div><div style="font-weight:600;font-size:13px">Short 3 · 0:39</div><div class="dim">reusa o fato do minuto 5</div></div>
+            </div>
+            <div class="dim">Versão TikTok: mesmo vídeo, legenda mais alta (foge dos botões da tela), texto e hashtags próprios, sobe como rascunho.</div>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="Capa">
+            <h2 class="h2">Capa</h2>
+            <div class="g3" role="radiogroup" aria-label="Escolha a capa">
+              <label class="capa"><input type="radio" name="capa" checked><span class="thumb t2" style="font-size:10px;padding:7px">Volta a crescer</span><span class="dim">A · usar esta</span></label>
+              <label class="capa"><input type="radio" name="capa"><span class="thumb t5" style="font-size:10px;padding:7px">60 dias</span><span class="dim">B</span></label>
+              <label class="capa"><input type="radio" name="capa"><span class="thumb t1" style="font-size:10px;padding:7px">Coração novo</span><span class="dim">C</span></label>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Título">
+            <h2 class="h2">Título</h2>
+            <div style="display:flex;flex-direction:column;gap:8px" role="radiogroup" aria-label="Escolha o título">
+              <label class="opt"><input type="radio" name="tit" checked><span>O animal que faz um coração novo em 60 dias</span></label>
+              <label class="opt"><input type="radio" name="tit"><span>Este peixe regenera o próprio coração (e a gente não)</span></label>
+              <label class="opt"><input type="radio" name="tit"><span>Por que o peixe-zebra não morre de infarto</span></label>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Pente-fino">
+            <div class="card-h"><div class="row" style="gap:10px"><span class="ag" style="--c:#FF8FB1;width:30px;height:30px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/></svg></span><h2 class="h2">Pente-fino</h2></div><span class="badge b-live">5 de 5 ok</span></div>
+            <div>
+              <div class="pfr"><span class="ok" aria-hidden="true">✓</span><b>Roteiro</b><span class="muted">12 fatos com fonte · gancho · sem frases de IA</span></div>
+              <div class="pfr"><span class="ok" aria-hidden="true">✓</span><b>Imagem</b><span class="muted">área segura nos shorts · sem marca d'água · 1080p</span></div>
+              <div class="pfr"><span class="ok" aria-hidden="true">✓</span><b>Som</b><span class="muted">−14 LUFS · legenda bate com a fala · licenças</span></div>
+              <div class="pfr"><span class="ok" aria-hidden="true">✓</span><b>Regras</b><span class="muted">nada a avisar no YouTube e no TikTok</span></div>
+              <div class="pfr"><span class="ok" aria-hidden="true">✓</span><b>Monetização</b><span class="muted">12% parecido (limite 30%) · não é conteúdo inautêntico · seguro para anunciantes</span></div>
+            </div>
+            <div class="sub"><b style="font-size:13px">O Inspetor sugere</b><div class="muted" style="font-size:13px">"Os fatos batem com as fontes. O gancho do Short 2 demora 4 s para chegar na pergunta; dá para cortar a primeira frase."</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" type="button">Aplicar sugestão</button><a class="ask-link" href="Producao.dc.html">Ver o Pente-fino completo →</a></div></div>
+          </section>
+
+          <section class="card" aria-label="Decisão">
+            <div class="muted" style="font-size:13px">Ao aprovar, entra na próxima vaga: <b style="color:#ECEEF0">longo Sex 4/12 18:00</b> · shorts Sáb, Dom e Seg 12:00 · TikTok como rascunho.</div>
+            <div class="ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><input type="text" aria-label="Pedir ajuste ao assistente" placeholder="Pedir ajuste: &quot;troca a música do short 2 por algo calmo&quot;"><button class="btn sm" type="button">Pedir</button></div>
+            <div class="row" style="flex-wrap:wrap"><button class="btn pri" type="button">Aprovar e agendar</button><button class="btn ghost" type="button">Reprovar</button><a class="ask-link" href="Assistente.dc.html" style="margin-left:auto">Ver conversa →</a></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">ffmpeg · checagens de áudio e imagem</span><span class="tool">Whisper · confere legenda</span><span class="tool">Pente-fino · Inspetor</span><span class="tool">Anti-slop</span><span class="tool">Playwright · olha os quadros</span><span class="tool">Calendário · próxima vaga</span>
+      </div>

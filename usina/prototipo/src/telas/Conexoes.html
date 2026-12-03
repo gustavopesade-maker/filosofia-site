@@ -1,0 +1,125 @@
+<style>
+.net{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:1px solid #2A2E34;border-radius:12px;background:#111316}
+.net .logo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 13px 'Space Grotesk',sans-serif}
+.lg-yt{background:rgba(255,90,80,.14);color:#FF8A82}
+.lg-tt{background:rgba(85,214,222,.12);color:#7FE3E9}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13px;border-top:1px solid #23262B}
+.chk:first-child{border-top:0}
+.ok{color:#4CC38A}.warn{color:#F2A93B}
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.svc{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #2A2E34;border-radius:12px;background:#111316;min-width:0}
+.svc.on{border-color:#24503B;background:#111915}
+.svc .top-r{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.svc .ic{width:34px;height:34px;border-radius:9px;background:#1F2328;display:flex;align-items:center;justify-content:center;font:700 12px 'Space Grotesk',sans-serif;color:#ECEEF0}
+.svc b{font-size:14px}
+.svc .dim{font-size:12px;line-height:1.4}
+.svc .foot-r{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#23262B;color:#A0A7AF}
+.tag.free{background:rgba(76,195,138,.12);color:#7FD8AA}
+.tag.paid{background:rgba(242,169,59,.12);color:#F7C576}
+.grp-l{font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#7D858E;margin-top:4px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #2F333A;background:#16181B;color:#A9B0B7;font:inherit;font-size:13px;cursor:pointer}
+.filters button.on{background:#F2A93B;border-color:#F2A93B;color:#1A1204;font-weight:600}
+.tip{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;background:#17150F;border:1px solid #4A3A1F;font-size:13px}
+</style>
+      <div class="card-h">
+        <div>
+          <h1 class="h1">Conexões</h1>
+          <div class="muted">As redes de cada canal e os serviços que a Usina usa. As chaves ficam guardadas só no seu computador.</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start">
+        <section class="card" aria-label="Redes deste canal">
+          <div class="card-h"><h2 class="h2">Redes deste canal</h2><span class="dim">até 1 YouTube e 1 TikTok por canal</span></div>
+          <div class="net">
+            <span class="logo lg-yt">YT</span>
+            <div style="min-width:0"><div class="row" style="gap:8px"><b>YouTube</b><span class="dim">@oaxoloteexplica</span><span class="badge b-live">conectado</span></div><div class="dim">lê os números e confere a agenda · envio pela API após a auditoria</div></div>
+            <div class="row"><button class="btn sm" type="button">Trocar conta</button><button class="btn sm ghost" type="button">Desconectar</button></div>
+          </div>
+          <div class="sub" style="gap:2px">
+            <b style="font-size:13px;margin-bottom:4px">Checagem do projeto no Google Cloud</b>
+            <div class="chk"><span class="ok" aria-hidden="true">✓</span><span>Tela de permissão em <b>produção</b>: o acesso não vence a cada 7 dias</span></div>
+            <div class="chk"><span class="ok" aria-hidden="true">✓</span><span>Cota diária: 10.000 pontos. Cada envio gasta bastante, então dá uns 6 por dia</span></div>
+            <div class="chk"><span class="warn" aria-hidden="true">!</span><span><b>Auditoria do YouTube não feita.</b> <span class="muted">Vídeo enviado pela API sem ela fica travado em privado, e não dá para liberar depois. Até sair, a Usina monta o pacote e você sobe no YouTube Studio.</span> <a class="ask-link" href="Conexoes.dc.html">Como pedir a auditoria →</a></span></div>
+          </div>
+          <div class="field"><span class="lbl">Como publicar</span><div class="segctl" role="group" aria-label="Como publicar"><button type="button">Agendar pela API</button><button type="button" class="on">Pacote para subir no Studio</button></div><span class="dim">"Agendar pela API" libera quando a auditoria sair. O pacote traz vídeo, capa, título, descrição e horário prontos para copiar.</span></div>
+          <div class="net">
+            <span class="logo lg-tt">TT</span>
+            <div style="min-width:0"><div class="row" style="gap:8px"><b>TikTok</b><span class="dim">@axolote.explica</span><span class="badge b-sched">rascunho</span></div><div class="dim">sobe para a caixa de entrada do app; você publica de lá</div></div>
+            <div class="row"><button class="btn sm" type="button">Trocar conta</button><button class="btn sm ghost" type="button">Desconectar</button></div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Seus canais">
+          <div class="card-h"><h2 class="h2">Seus canais</h2><button class="btn sm" type="button">+ Novo canal</button></div>
+          <table class="tbl">
+            <thead><tr><th>Canal</th><th>Produz</th><th>YouTube</th><th>TikTok</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td><b>O Axolote Explica</b></td><td>Longo + shorts</td><td><span class="ok">✓</span> conectado</td><td><span class="ok">✓</span> rascunho</td></tr>
+              <tr><td><b>O Filósofo Citou</b></td><td>Só shorts</td><td><button class="btn sm ghost" type="button">Conectar</button></td><td><span class="ok">✓</span> rascunho</td></tr>
+              <tr><td><b>Bichos do Fundo</b><div class="dim">novo</div></td><td>Longo + shorts</td><td><span class="ok">✓</span> conectado</td><td><button class="btn sm ghost" type="button">Conectar</button></td></tr>
+            </tbody>
+          </table>
+          <div class="dim">Cada canal escolhe onde publica (só YouTube, só TikTok ou os dois) e o que produz (longo + shorts, só shorts ou só longo), em Configurações. Canal só de TikTok começa em Só shorts. O calendário e a aprovação mostram só as peças do canal.</div>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Serviços prontos">
+        <div class="card-h"><h2 class="h2">Serviços prontos para ligar</h2>
+          <div class="filters" role="group" aria-label="Filtrar"><button type="button" class="on">Todos</button><button type="button">IA</button><button type="button">Voz</button><button type="button">Imagens e vídeo</button><button type="button">Som</button><button type="button">Pesquisa</button></div>
+        </div>
+        <div class="grp-l">IA</div>
+        <div class="svc-grid">
+          <div class="svc on"><div class="top-r"><span class="ic">CC</span><span class="badge b-live">ativo</span></div><b>Claude Code</b><span class="dim">O cérebro da Usina: roteiros, revisor, análises e o Assistente. Usa sua assinatura.</span><div class="foot-r"><span class="tag">assinatura</span><button class="btn sm ghost" type="button">Detalhes</button></div></div>
+          <div class="svc"><div class="top-r"><span class="ic">Ge</span></div><b>Gemini</b><span class="dim">Assiste vídeos inteiros com imagem e som no Raio-x. Mais preciso para referências.</span><div class="foot-r"><span class="tag free">grátis com limite</span><button class="btn sm" type="button">Conectar</button></div></div>
+          <div class="svc"><div class="top-r"><span class="ic">OA</span></div><b>OpenAI</b><span class="dim">Segunda opinião no roteiro e geração de imagens para cenas.</span><div class="foot-r"><span class="tag paid">pago</span><button class="btn sm" type="button">Conectar</button></div></div>
+          <div class="svc"><div class="top-r"><span class="ic">Gq</span></div><b>Groq</b><span class="dim">Transcrição rápida na nuvem, quando o computador estiver ocupado.</span><div class="foot-r"><span class="tag free">grátis com limite</span><button class="btn sm" type="button">Conectar</button></div></div>
+        </div>
+        <div class="grp-l">Voz, imagens, vídeo e som</div>
+        <div class="svc-grid">
+          <div class="svc"><div class="top-r"><span class="ic">11</span></div><b>ElevenLabs</b><span class="dim">A voz mais natural e clonagem na nuvem. Vai para a tela Voz.</span><div class="foot-r"><span class="tag paid">pago</span><button class="btn sm" type="button">Conectar</button></div></div>
+          <div class="svc on"><div class="top-r"><span class="ic">Px</span><span class="badge b-live">conectado</span></div><b>Pexels</b><span class="dim">Fotos e vídeos de banco para as cenas.</span><div class="foot-r"><span class="tag free">grátis</span><button class="btn sm ghost" type="button">Testar</button></div></div>
+          <div class="svc on"><div class="top-r"><span class="ic">Pb</span><span class="badge b-live">conectado</span></div><b>Pixabay</b><span class="dim">Mais fotos, vídeos e ilustrações de banco.</span><div class="foot-r"><span class="tag free">grátis</span><button class="btn sm ghost" type="button">Testar</button></div></div>
+          <div class="svc"><div class="top-r"><span class="ic">kie</span></div><b>kie.ai · Seedance</b><span class="dim">Vídeo gerado por IA para cenas que não existem em banco.</span><div class="foot-r"><span class="tag paid">pago por crédito</span><button class="btn sm" type="button">Conectar</button></div></div>
+          <div class="svc on"><div class="top-r"><span class="ic">Ov</span><span class="badge b-live">pronto</span></div><b>Openverse</b><span class="dim">Imagens com licença livre, com crédito automático.</span><div class="foot-r"><span class="tag free">sem chave</span><button class="btn sm ghost" type="button">Testar</button></div></div>
+          <div class="svc"><div class="top-r"><span class="ic">Fs</span></div><b>Freesound</b><span class="dim">Efeitos sonoros: whoosh, passos, água, para dar vida às cenas.</span><div class="foot-r"><span class="tag free">grátis</span><button class="btn sm" type="button">Conectar</button></div></div>
+          <div class="svc on"><div class="top-r"><span class="ic">W</span><span class="badge b-live">pronto</span></div><b>Wikipedia</b><span class="dim">Checa datas e números do roteiro e guarda a fonte.</span><div class="foot-r"><span class="tag free">sem chave</span><button class="btn sm ghost" type="button">Testar</button></div></div>
+          <div class="svc"><div class="top-r"><span class="ic">R</span></div><b>Reddit</b><span class="dim">Perguntas reais das pessoas sobre o nicho, para o banco de ideias.</span><div class="foot-r"><span class="tag free">grátis</span><button class="btn sm" type="button">Conectar</button></div></div>
+        </div>
+      </section>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start">
+        <section class="card" aria-label="Conectar outra API">
+          <div class="card-h"><h2 class="h2">Conectar outra API</h2><span class="dim">para qualquer serviço que não está na lista</span></div>
+          <div class="g2">
+            <div class="field"><label class="lbl" for="api-nome">Nome</label><input class="input" id="api-nome" type="text" value="Fish Audio"></div>
+            <div class="field"><label class="lbl" for="api-uso">Para que serve</label><select class="input select" id="api-uso"><option>Voz</option><option>Imagens</option><option>Vídeo</option><option>Som e música</option><option>IA de texto</option><option>Pesquisa</option><option>Outro</option></select></div>
+          </div>
+          <div class="field"><label class="lbl" for="api-end">Endereço da API</label><input class="input" id="api-end" type="text" placeholder="https://api.exemplo.com/v1"></div>
+          <div class="g2">
+            <div class="field"><label class="lbl" for="api-como">Como a chave vai junto</label><select class="input select" id="api-como"><option>Cabeçalho Authorization (Bearer)</option><option>Cabeçalho com outro nome</option><option>No endereço (?key=)</option><option>Sem chave</option></select></div>
+            <div class="field"><label class="lbl" for="api-chave">Chave</label><input class="input" id="api-chave" type="password" value="exemplo-de-chave" autocomplete="off"><span class="dim">fica só no seu computador e nunca aparece na tela</span></div>
+          </div>
+          <div class="row" style="justify-content:flex-end"><button class="btn" type="button">Testar conexão</button><button class="btn pri" type="button">Salvar</button></div>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <div class="tip" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2A93B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v11H9l-5 4z"/></svg>
+            <div><b>Jeito mais fácil</b><div class="muted" style="margin-top:4px">Mande o link da documentação no Assistente e diga para que quer usar. Ele lê, preenche este formulário e testa. Você só cola a chave aqui, nunca no chat.</div><a class="ask-link" href="Assistente.dc.html" style="display:inline-block;margin-top:8px">Abrir o Assistente →</a></div>
+          </div>
+          <section class="card" aria-label="Custos e limites">
+            <h2 class="h2">Custos e limites deste mês</h2>
+            <div class="goal" style="display:flex;flex-direction:column;gap:6px"><div class="row" style="justify-content:space-between"><span class="muted" style="font-size:13px">Créditos pagos (kie.ai, ElevenLabs)</span><span class="num">US$ 3,20 / 10,00</span></div><div class="bar"><span style="width:32%"></span></div></div>
+            <div class="goal" style="display:flex;flex-direction:column;gap:6px"><div class="row" style="justify-content:space-between"><span class="muted" style="font-size:13px">Cota do YouTube hoje</span><span class="num">1.900 / 10.000</span></div><div class="bar"><span style="width:19%"></span></div></div>
+            <div class="dim">O teto de gasto é definido em Configurações. Passou dele, o Assistente pede seu OK.</div>
+          </section>
+        </div>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">Login do Google · YouTube Data API</span><span class="tool">TikTok Content Posting API</span><span class="tool">Cofre de senhas do sistema · guarda as chaves</span><span class="tool">Teste de conexão</span><span class="tool">Claude Code · aprende APIs novas</span>
+      </div>

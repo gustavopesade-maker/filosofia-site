@@ -1,0 +1,50 @@
+<style>
+.vid{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vid .thumb{position:relative}
+.idx{position:absolute;top:8px;left:8px;font:700 12px 'Space Grotesk',sans-serif;padding:3px 8px;border-radius:6px;background:#4CC38A;color:#06170F}
+.idx.mid{background:#F2A93B;color:#1A1204}
+.dur{position:absolute;bottom:8px;right:8px;font:600 11px Inter,sans-serif;padding:1px 6px;border-radius:4px;background:rgba(0,0,0,.75);color:#FFFFFF}
+.vt{font-weight:600;font-size:13px;line-height:1.3}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+</style>
+<!--REDES-->
+      <div class="filters">
+        <div class="field"><span class="lbl">Rede</span><div class="segctl" role="group" aria-label="Rede"><button type="button" class="on">YouTube</button><button type="button">TikTok</button><button type="button">As duas</button></div></div>
+        <div class="field"><span class="lbl">Formato</span><div class="segctl" role="group" aria-label="Formato"><button type="button" class="on">Shorts</button><button type="button">Longos</button></div></div>
+        <div class="field" style="width:240px"><label class="lbl" for="nicho">Nicho</label><select class="input select" id="nicho"><option>Curiosidades de animais</option><option>Filosofia</option></select></div>
+        <div class="field" style="width:150px"><label class="lbl" for="per">Período</label><select class="input select" id="per"><option>Últimos 7 dias</option><option>30 dias</option></select></div>
+        <div class="field" style="width:150px"><label class="lbl" for="pais">País</label><select class="input select" id="pais"><option>Brasil</option><option>EUA</option></select></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;align-items:start">
+        <section class="card" aria-label="Vídeos em alta">
+          <div class="card-h"><h2 class="h2">Em alta no nicho</h2><span class="dim">índice = views ÷ média do próprio canal</span></div>
+          <div class="g3">
+            <div class="vid"><div class="thumb t1"><span class="idx">6,2×</span><span class="dur">0:52</span>O peixe mais feio</div><div class="vt">O peixe que vive onde nada sobrevive</div><div class="dim">@abismo.curioso · 1,4 mi views · 3 dias</div><div class="row" style="gap:6px"><a class="btn sm" href="RaioX.dc.html">Raio-x</a><button class="btn sm ghost" type="button">Virar tema</button></div></div>
+            <div class="vid"><div class="thumb t4"><span class="idx">4,8×</span><span class="dur">0:47</span>Não morre</div><div class="vt">A água-viva que volta a ser bebê</div><div class="dim">@bichos.raros · 820 mil · 5 dias</div><div class="row" style="gap:6px"><a class="btn sm" href="RaioX.dc.html">Raio-x</a><button class="btn sm ghost" type="button">Virar tema</button></div></div>
+            <div class="vid"><div class="thumb t5"><span class="idx">3,9×</span><span class="dur">0:58</span>Olho gigante</div><div class="vt">Por que a lula tem o maior olho do mundo</div><div class="dim">@ciencia.em.1.min · 610 mil · 2 dias</div><div class="row" style="gap:6px"><a class="btn sm" href="RaioX.dc.html">Raio-x</a><button class="btn sm ghost" type="button">Virar tema</button></div></div>
+            <div class="vid"><div class="thumb t3"><span class="idx mid">2,7×</span><span class="dur">0:41</span>Sapo congelado</div><div class="vt">O sapo que congela e volta à vida</div><div class="dim">@natureza.bizarra · 390 mil · 6 dias</div><div class="row" style="gap:6px"><a class="btn sm" href="RaioX.dc.html">Raio-x</a><button class="btn sm ghost" type="button">Virar tema</button></div></div>
+            <div class="vid"><div class="thumb t2"><span class="idx mid">2,4×</span><span class="dur">0:55</span>Formiga zumbi</div><div class="vt">O fungo que controla formigas</div><div class="dim">@abismo.curioso · 300 mil · 4 dias</div><div class="row" style="gap:6px"><a class="btn sm" href="RaioX.dc.html">Raio-x</a><button class="btn sm ghost" type="button">Virar tema</button></div></div>
+            <div class="vid"><div class="thumb t1"><span class="idx mid">2,1×</span><span class="dur">0:38</span>Polvo</div><div class="vt">O polvo tem 9 cérebros?</div><div class="dim">@bichos.raros · 270 mil · 7 dias</div><div class="row" style="gap:6px"><a class="btn sm" href="RaioX.dc.html">Raio-x</a><button class="btn sm ghost" type="button">Virar tema</button></div></div>
+          </div>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <section class="card" aria-label="Canais crescendo">
+            <h2 class="h2">Canais crescendo</h2>
+            <div class="list-row"><span class="av" style="background:#5B8DEF">AC</span><div style="flex:1;min-width:0"><div style="font-weight:600">@abismo.curioso</div><div class="dim">+38 mil inscritos em 30 dias</div></div><a class="btn sm" href="RaioX.dc.html">Raio-x</a></div>
+            <div class="list-row"><span class="av" style="background:#E07A5F">BR</span><div style="flex:1;min-width:0"><div style="font-weight:600">@bichos.raros</div><div class="dim">+21 mil · só TikTok</div></div><a class="btn sm" href="RaioX.dc.html">Raio-x</a></div>
+            <div class="list-row"><span class="av" style="background:#81B29A">C1</span><div style="flex:1;min-width:0"><div style="font-weight:600">@ciencia.em.1.min</div><div class="dim">+12 mil · YouTube e TikTok</div></div><a class="btn sm" href="RaioX.dc.html">Raio-x</a></div>
+          </section>
+          <section class="card" aria-label="Assuntos que se repetem">
+            <h2 class="h2">Assuntos que se repetem</h2>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip">animais imortais · 7</span><span class="chip">fundo do mar · 6</span><span class="chip">"o mais ___ do mundo" · 5</span><span class="chip">parasitas · 4</span><span class="chip">sobrevive ao frio · 3</span></div>
+            <div class="sub"><b style="font-size:13px">Leitura da IA</b><div class="muted" style="font-size:13px">Ganchos com "volta à vida" e "nunca morre" estão puxando o nicho. Seu canal ainda não tem nenhum vídeo nessa linha.</div><button class="btn sm" type="button" style="align-self:flex-start">Sugerir 5 temas</button></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">YouTube Data API · busca e números</span><span class="tool">yt-dlp · dados do TikTok</span><span class="tool">Índice views ÷ média</span><span class="tool">Claude · leitura e temas</span>
+      </div>

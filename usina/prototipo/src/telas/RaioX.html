@@ -1,0 +1,77 @@
+<style>
+.pf-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:start}
+.big-av{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 22px 'Space Grotesk',sans-serif;background:#5B8DEF;color:#0E0F11}
+.kp{display:flex;flex-wrap:wrap;gap:22px;margin-top:10px}
+.kp div{display:flex;flex-direction:column}
+.kp b{font:600 20px 'Space Grotesk',sans-serif}
+.stepper{display:inline-flex;align-items:center;border:1px solid #2F333A;border-radius:9px;overflow:hidden}
+.stepper button{width:34px;height:34px;border:0;background:#1C1F23;color:#ECEEF0;font-size:16px;cursor:pointer}
+.stepper input{width:44px;height:34px;border:0;background:#111316;color:#ECEEF0;text-align:center;font:600 14px 'Space Grotesk',sans-serif}
+.an{background:#111316;border:1px solid #262A30;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.an b{font-size:12px;color:#F7C576;letter-spacing:.02em}
+.an p{margin:0;font-size:13px;color:#C9CED3}
+.star{color:#F2A93B}
+</style>
+<!--REDES-->
+      <div class="row" style="flex-wrap:wrap">
+        <div class="field" style="flex:1;min-width:320px"><label class="lbl" for="perfil">Perfil para analisar</label><input class="input" id="perfil" type="text" value="youtube.com/@abismo.curioso"></div>
+        <div class="field"><span class="lbl">Últimos vídeos</span><div class="segctl" role="group" aria-label="Quantidade"><button type="button">10</button><button type="button" class="on">12</button><button type="button">20</button></div></div>
+        <button class="btn pri" type="button" style="align-self:flex-end">Fazer raio-x</button>
+      </div>
+
+      <section class="card" aria-label="Perfil">
+        <div class="pf-h">
+          <div class="big-av">AC</div>
+          <div style="min-width:0">
+            <div class="row" style="flex-wrap:wrap;gap:8px"><span class="h2" style="font-size:20px">Abismo Curioso</span><span class="dim">@abismo.curioso</span><span class="chip"><span class="dot yt"></span>YouTube</span><span class="chip"><span class="dot tt"></span>TikTok</span></div>
+            <div class="muted" style="margin-top:6px;max-width:680px">"Os bichos mais estranhos do planeta em menos de 1 minuto. Vídeo novo todo dia às 19h."</div>
+            <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><span class="tag" style="font-size:11px;color:#A0A7AF;background:#1F2328;border-radius:5px;padding:2px 7px">#curiosidades</span><span class="tag" style="font-size:11px;color:#A0A7AF;background:#1F2328;border-radius:5px;padding:2px 7px">#animais</span><span class="tag" style="font-size:11px;color:#A0A7AF;background:#1F2328;border-radius:5px;padding:2px 7px">#fundodomar</span><span class="tag" style="font-size:11px;color:#A0A7AF;background:#1F2328;border-radius:5px;padding:2px 7px">#shorts</span></div>
+            <div class="kp"><div><b>412 mil</b><span class="dim">inscritos</span></div><div><b>186</b><span class="dim">vídeos</span></div><div><b>230 mil</b><span class="dim">views médias</span></div><div><b>1 por dia</b><span class="dim">frequência</span></div><div><b>0:48</b><span class="dim">duração média</span></div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px"><a class="btn pri" href="Moldes.dc.html">Criar molde com este estilo</a><a class="btn" href="MeuCanal.dc.html">Comparar com meu canal</a><button class="btn ghost" type="button">Salvar perfil</button></div>
+        </div>
+      </section>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start">
+        <section class="card" aria-label="Últimos 12 vídeos">
+          <div class="card-h"><h2 class="h2">Últimos 12 vídeos</h2><span class="dim"><span class="star">★</span> 3 melhores pelo índice</span></div>
+          <table class="tbl">
+            <thead><tr><th>Título</th><th>Quando</th><th class="r">Views</th><th class="r">Índice</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td><span class="star">★</span> O peixe que vive onde nada sobrevive</td><td class="dim">3 dias</td><td class="r num">1,4 mi</td><td class="r num" style="color:#7DD9AC">6,2×</td></tr>
+              <tr><td>O caranguejo que é azul por dentro</td><td class="dim">4 dias</td><td class="r num">190 mil</td><td class="r num">0,8×</td></tr>
+              <tr class="hl"><td><span class="star">★</span> O fungo que controla formigas</td><td class="dim">4 dias</td><td class="r num">300 mil</td><td class="r num" style="color:#7DD9AC">2,4×</td></tr>
+              <tr><td>O peixe com cara de gente</td><td class="dim">5 dias</td><td class="r num">210 mil</td><td class="r num">0,9×</td></tr>
+              <tr><td>Por que o flamingo é rosa</td><td class="dim">6 dias</td><td class="r num">160 mil</td><td class="r num">0,7×</td></tr>
+              <tr class="hl"><td><span class="star">★</span> A estrela-do-mar que se divide</td><td class="dim">7 dias</td><td class="r num">520 mil</td><td class="r num" style="color:#7DD9AC">2,3×</td></tr>
+              <tr><td>O inseto mais forte do mundo</td><td class="dim">8 dias</td><td class="r num">240 mil</td><td class="r num">1,0×</td></tr>
+              <tr><td>O tubarão que brilha no escuro</td><td class="dim">9 dias</td><td class="r num">280 mil</td><td class="r num">1,2×</td></tr>
+              <tr><td>A cobra que voa</td><td class="dim">10 dias</td><td class="r num">200 mil</td><td class="r num">0,9×</td></tr>
+              <tr><td>O rato que não envelhece</td><td class="dim">11 dias</td><td class="r num">250 mil</td><td class="r num">1,1×</td></tr>
+              <tr><td>O pássaro que imita motosserra</td><td class="dim">12 dias</td><td class="r num">230 mil</td><td class="r num">1,0×</td></tr>
+              <tr><td>A lesma do mar que faz fotossíntese</td><td class="dim">13 dias</td><td class="r num">180 mil</td><td class="r num">0,8×</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" aria-label="Análise de conteúdo">
+          <div class="card-h"><h2 class="h2">Análise de conteúdo</h2>
+            <div class="row" style="gap:8px"><span class="dim">analisar os</span><div class="stepper"><button type="button" aria-label="Menos">−</button><input type="text" value="3" aria-label="Quantos vídeos analisar"><button type="button" aria-label="Mais">+</button></div><span class="dim">melhores</span></div>
+          </div>
+          <div class="g2">
+            <div class="an"><b>GANCHO</b><p>Pergunta impossível nos 2 primeiros segundos, com o bicho já na tela.</p></div>
+            <div class="an"><b>ESTRUTURA</b><p>Pergunta → 3 fatos crescentes → virada → "e tem mais" no fim.</p></div>
+            <div class="an"><b>RITMO</b><p>Corte a cada 1,5–2 s. Nenhuma imagem parada mais de 3 s.</p></div>
+            <div class="an"><b>VISUAL</b><p>Vídeo real de fundo do mar, zoom lento, cores frias e escuras.</p></div>
+            <div class="an"><b>TEXTO NA TELA</b><p>Palavra-chave gigante em amarelo, 1 por frase.</p></div>
+            <div class="an"><b>DURAÇÃO</b><p>45–55 s. Os que passam de 60 s têm índice menor.</p></div>
+            <div class="an"><b>O QUE SE REPETE</b><p>"o único", "nunca", "volta à vida" nos títulos.</p></div>
+            <div class="an"><b>O QUE NÃO COPIAR</b><p>Narração idêntica e a música-marca do canal.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="behind" aria-label="Ferramentas por trás desta tela">
+        <span class="dim" style="font-weight:600">Por trás desta tela:</span>
+        <span class="tool">YouTube Data API · perfil e vídeos</span><span class="tool">yt-dlp · perfil do TikTok</span><span class="tool">Watch · assiste os melhores</span><span class="tool">Whisper · fala</span><span class="tool">Claude · análise</span>
+      </div>
