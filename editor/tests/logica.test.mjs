@@ -44,3 +44,21 @@ test('modelos: ids e categorias válidos, look existente, textos e cores bem for
   for (const [c] of CATEGORIAS) assert.ok(c === 'todos' || MODELOS.some((m) => m.cat === c), c);
 });
 test('receita nova não tem modelo; o service worker guarda as fontes dos modelos', () => { assert.equal(receitaPadrao().modelo, null); const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); for (const f of readdirSync(new URL('../fontes/', import.meta.url))) if (f.endsWith('.woff2')) assert.ok(sw.includes(`'${f.replace('.woff2', '')}'`), f); });
+const base = { media: .48, p1: .02, p5: .06, p50: .47, p95: .92, p99: .97, sujeito: null, fundo: null, neutro: [1, 1, 1], estouro: 0 };
+test('prontos: a correção automática mexe pouco em foto boa e muito em foto escura', async () => {
+  const { diagnostico, calcula } = await import('../js/prontos.js'), boa = calcula('auto', diagnostico(base)).aj, escura = calcula('auto', diagnostico({ ...base, media: .12, p50: .08, p95: .3, p99: .36 })).aj;
+  assert.ok(Math.abs(boa.exposicao) < 8 && Math.abs(boa.brancos) < 8 && Math.abs(boa.pretos) < 8, JSON.stringify(boa)); assert.ok(escura.exposicao > 40 && escura.brancos > 60, JSON.stringify(escura));
+});
+test('prontos: reconhece cada problema e sugere quem resolve primeiro', async () => {
+  const { diagnostico, sugestoes, frase } = await import('../js/prontos.js'), v = (o) => diagnostico({ ...base, ...o });
+  assert.deepEqual(v({}).problemas, []); assert.match(frase(v({})), /boa/);
+  const c = v({ sujeito: .18, fundo: .85, media: .45 }); assert.ok(c.problemas.includes('contraluz')); assert.deepEqual(sugestoes(c).slice(0, 2), ['auto', 'contraluz']); assert.ok(c.auto.sujeito > 20);
+  assert.ok(v({ media: .8, estouro: .3 }).problemas.includes('clara')); assert.ok(v({ p5: .4, p95: .7 }).problemas.includes('apagada')); assert.ok(v({ neutro: [.8, 1, 2.2] }).problemas.includes('amarelada')); assert.ok(v({ media: .15, p50: .12, p95: .5, p99: .6 }).problemas.includes('escura'));
+  // Pele escura bem exposta não é "contra a luz" nem recebe clareamento.
+  const e = v({ sujeito: .3, fundo: .42 }); assert.deepEqual(e.problemas, []); assert.equal(e.auto.sujeito, 0);
+});
+test('prontos: todos válidos, dentro dos limites, e força zero devolve a foto original', async () => {
+  const { PRONTOS, GRUPOS, diagnostico, calcula } = await import('../js/prontos.js'), { ajustesPadrao } = await import('../js/looks.js'), d = diagnostico({ ...base, media: .2, p50: .15, sujeito: .1, fundo: .6 }), chaves = Object.keys(ajustesPadrao()).sort();
+  assert.equal(new Set(PRONTOS.map((p) => p.id)).size, PRONTOS.length); for (const [g] of GRUPOS) assert.ok(g === 'foto' || PRONTOS.some((p) => p.grupo === g), g);
+  for (const p of PRONTOS) { for (const c of Object.keys(p.f(d).aj || {})) assert.ok(chaves.includes(c), `${p.id}: ${c}`); const r = calcula(p.id, d, 150); assert.deepEqual(Object.keys(r.aj).sort(), chaves); for (const x of Object.values(r.aj)) assert.ok(x >= -100 && x <= 100 && Number.isInteger(x)); const z = calcula(p.id, d, 0); assert.ok(Object.values(z.aj).every((x) => x === 0)); assert.equal(z.luz, null); assert.equal(z.forca, 0); }
+});

@@ -59,6 +59,7 @@ h2{margin:0;font-size:15px;font-weight:650}
 .look canvas{display:block;width:82px;height:96px;object-fit:cover;border-radius:10px;background:#bbb;margin-bottom:5px}
 .look[aria-pressed=true]{font-weight:650}.look[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--corpo),0 0 0 5px var(--quente)}
 .look .x{position:absolute;right:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#000b;color:#fff;display:grid;place-items:center;font-size:16px}
+.look.pronto{width:104px}.look.pronto canvas{width:104px;height:124px}
 .modelos{gap:12px;align-items:flex-end}
 .modelo{flex:none;padding:0;font-size:13px;line-height:1.2;text-align:center;border-radius:6px;display:grid;justify-items:center;gap:7px;color:var(--fraco)}
 .modelo canvas,.modelo .nada{display:block;height:124px;width:auto;border-radius:4px;box-shadow:0 1px 5px #0004}
@@ -124,7 +125,7 @@ dialog a{color:inherit;font-weight:600}
   #abas [aria-selected=true]{box-shadow:inset 4px 0 var(--quente)}
   #visor{border-radius:16px;margin-bottom:14px}
   #painel{max-height:none;padding:6px 18px 18px}
-  #painel .looks{flex-wrap:wrap;overflow:visible;gap:12px 10px}.looks .look{width:calc((100% - 20px)/3)}.looks .look canvas{width:100%;height:116px}
+  #painel .looks{flex-wrap:wrap;overflow:visible;gap:12px 10px}.looks .look{width:calc((100% - 20px)/3)}.looks .look canvas{width:100%;height:116px}.look.pronto{width:calc((100% - 12px)/2)!important}.look.pronto canvas{width:100%!important;height:auto!important;aspect-ratio:208/248}
   #painel .tira{flex-wrap:wrap;overflow:visible}
   #painel .cats{gap:6px}#painel .cats .ficha{padding:0 12px;font-size:14px;min-height:38px}
   .opcoes{position:sticky;bottom:-18px;background:var(--corpo);border-top:1px solid var(--linha);margin:0 -18px -18px;padding:14px 18px 16px;max-height:58%;overflow-y:auto;z-index:1}

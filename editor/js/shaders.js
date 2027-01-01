@@ -141,6 +141,7 @@ void main(){
 export const COR = HEAD + SKIN + `
 uniform sampler2D uSrc,uBaixa,uLuz; uniform float uTemLuz;
 uniform float uExposicao,uContraste,uRealces,uSombras,uTemp,uMatiz,uVibracao,uSaturacao,uClareza,uDesbotado,uOmbro;
+uniform vec3 uWB; uniform float uBrancos,uPretos,uSujeito,uRosto,uResto,uTemMatte; uniform sampler2D uMatte; uniform mat3 uX;
 uniform float uMix,uLSat,uLCon,uLFade,uGuarda,uPB; uniform vec3 uLift,uGama,uGain,uTSom,uTLuz;
 vec3 look(vec3 c){
   vec3 x=pow(max(c*uGain+uLift*(1.-c),0.),1./uGama); x=min(x,1.15);
@@ -151,15 +152,26 @@ vec3 look(vec3 c){
   return x*(1.-uLFade*.16)+uLFade*.085;
 }
 void main(){
-  vec4 t=texture(uSrc,uv); vec3 c=t.rgb, orig=c; float Ll=luma(texture(uBaixa,uv).rgb);
-  c=clamp(c+uClareza*(luma(c)-Ll)*(1.-abs(2.*Ll-1.)*.55)*.9,0.,1.);
+  vec4 t=texture(uSrc,uv); vec3 c=t.rgb, orig=c, bx=texture(uBaixa,uv).rgb;
+  // Pontos de preto e de branco.
+  float bp=-uPretos*.2, wp=1.-uBrancos*(uBrancos>0.?.45:.25), Ll=clamp((luma(bx)-bp)/(wp-bp),0.,1.); c=max((c-bp)/(wp-bp),0.);
+  c=max(c+uClareza*(luma(c)-Ll)*(1.-abs(2.*Ll-1.)*.55)*.9,0.);
   float som=1.-smoothstep(0.,.58,Ll), rea=smoothstep(.42,1.,Ll);
-  vec3 l=toLin(c)*exp2(uExposicao+uSombras*som*1.5+uRealces*rea*1.15);
-  l*=vec3(1.+.26*uTemp+.07*uMatiz,1.-.13*uMatiz,1.-.28*uTemp+.07*uMatiz);
+  // Luz por região: pessoa, rosto (pele dentro da pessoa) e fundo. Sem recorte, usa as áreas escuras no lugar da pessoa.
+  float ev=uExposicao+uSombras*som*1.5+uRealces*rea*1.15, eb=0.; if(uSujeito!=0.||uRosto!=0.||uResto!=0.){
+    vec2 mp=(uX*vec3(uv,1.)).xy; float m=uTemMatte>.5?texture(uMatte,mp).r*.55+textureLod(uMatte,mp,3.5).r*.45:som*.75, f=smoothstep(.1,.5,pele(bx))*(uTemMatte>.5?m:1.);
+    ev+=uSujeito*m*2.6+uRosto*f*1.25; eb=uResto*(1.-m)*(uTemMatte>.5?1.6:.7); }
+  // Ao escurecer, o que já é branco continua branco em vez de virar cinza chapado.
+  vec3 l=toLin(c); float br=smoothstep(.12,1.,luma(l)); if(ev<0.) ev*=1.-br*.92; if(eb<0.) eb*=1.-br*.45; l*=exp2(ev+eb);
+  vec3 tp=vec3(1.+.26*uTemp+.07*uMatiz,1.-.13*uMatiz,1.-.28*uTemp+.07*uMatiz), rf=toS(toLin(orig)*uWB*tp); l*=tp;
+  l*=uWB;
   if(uTemLuz>.5){ vec3 e=texture(uLuz,uv).rgb; l*=e*e*8.; } c=toS(l);
   const float J=.7; vec3 h=J+(1.-J)*(1.-exp(-(max(c,J)-J)/(1.-J))); c=mix(c,mix(c,h,step(J,c)),uOmbro);
   vec3 y=clamp(c,0.,1.); c=uContraste>0.?mix(c,y*y*(3.-2.*y),uContraste):mix(c,.5+(c-.5)*.5,-uContraste);
-  float sk=pele(orig), g=luma(c), s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
+  // Clarear e dar contraste satura a pele até ficar laranja: segura a saturação dela perto da original.
+  float sk=pele(orig), g=luma(c), a0=max(rf.r,max(rf.g,rf.b)), a1=max(c.r,max(c.g,c.b)), s0=(a0-min(rf.r,min(rf.g,rf.b)))/max(a0,.02), s1=(a1-min(c.r,min(c.g,c.b)))/max(a1,.02);
+  c=g+(c-g)*mix(1.,min(1.,(s0*.97+.01)/max(s1,.02)),sk*.85);
+  float s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
   c=mix(vec3(g),c,max(0.,1.+uSaturacao+uVibracao*(1.-s)*(1.-.6*sk)));
   c=c*(1.-uDesbotado*.2)+uDesbotado*.1;
   vec3 k=look(c); float kl=luma(k);

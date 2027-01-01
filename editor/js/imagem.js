@@ -67,17 +67,27 @@ export function ganhoLuz(c, prof) {
   return Math.max(.45, Math.min(1.4, (.44 / Math.max(.1, s / n)) ** 1.25));
 }
 
+// Cor da luz da cena: ganhos por canal que deixariam neutros os tons quase cinza.
+// Começa pelas áreas claras e refina três vezes, ignorando o que é colorido de verdade e a pele.
+function ganhosNeutros(px) {
+  const L = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, q = []; for (let i = 0; i < px.length; i += 4) { const c = [L(px[i]), L(px[i + 1]), L(px[i + 2])], m = Math.max(...c); if (m > .004 && m < .93) q.push(c); }
+  if (q.length < 300) return null; const de = (v) => { const y = .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; return v.map((x) => Math.max(.3, Math.min(3.2, y / Math.max(x, 1e-4)))); };
+  let g = de([0, 1, 2].map((k) => (q.reduce((a, c) => a + c[k] ** 4, 0) / q.length) ** .25)), n = 0;
+  for (let v = 0; v < 3; v++) { const s = [0, 0, 0]; n = 0; for (const c of q) { const r = c[0] * g[0], e = c[1] * g[1], b = c[2] * g[2], M = Math.max(r, e, b), m = Math.min(r, e, b), pele = r > e && e > b && (r - b) / M > .3; if ((M - m) / M > .5 || pele) continue; const p = Math.sqrt(M); for (let k = 0; k < 3; k++) s[k] += c[k] * p; n++; } if (n < 150) break; g = de(s); }
+  return n < 150 ? null : g;
+}
+
 // Medidas da foto para a correção automática e para dosar a luz.
 export function medidas(c, matte) {
   const a = pixels(escala(c, 64, 64)), m = matte ? pixels(escala(matte, 64, 64)) : null;
-  const ls = []; let r = 0, g = 0, b = 0, n = 0, suj = 0, ns = 0;
+  const ls = []; let r = 0, g = 0, b = 0, n = 0, suj = 0, ns = 0, fun = 0, nf = 0, es = 0;
   for (let i = 0; i < 4096; i++) {
     const R = a[i * 4] / 255, G = a[i * 4 + 1] / 255, B = a[i * 4 + 2] / 255, l = .2126 * R + .7152 * G + .0722 * B; ls.push(l);
     if (Math.max(R, G, B) - Math.min(R, G, B) < .35 && l > .1 && l < .95) { r += R; g += G; b += B; n++; }
-    if (m && m[i * 4] > 128) { suj += l; ns++; }
+    if (m && m[i * 4] > 128) { suj += l; ns++; } else { fun += l; nf++; } if (l > .96) es++;
   }
   ls.sort((x, y) => x - y); const p = (q) => ls[Math.floor(q * 4095)];
-  return { media: ls.reduce((x, y) => x + y, 0) / 4096, p5: p(.05), p50: p(.5), p95: p(.95), sujeito: ns > 40 ? suj / ns : null, cinza: n > 200 ? [r / n, g / n, b / n] : null };
+  return { media: ls.reduce((x, y) => x + y, 0) / 4096, p1: p(.01), p99: p(.99), neutro: ganhosNeutros(a), estouro: es / 4096, fundo: m && ns > 40 && nf > 200 ? fun / nf : null, p5: p(.05), p50: p(.5), p95: p(.95), sujeito: ns > 40 ? suj / ns : null, cinza: n > 200 ? [r / n, g / n, b / n] : null };
 }
 
 // "Corrigir luz": clareia o sujeito, abre sombras e neutraliza parte da cor dominante.

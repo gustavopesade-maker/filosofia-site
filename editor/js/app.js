@@ -1,5 +1,6 @@
 import { $, el, icone, aviso, regua, fichas, dialogo, guarda } from './ui.js';
-import { LOOKS, LUZES, lookPorId, receitaPadrao, ajustesPadrao, precisaProfundidade, precisaRecorte } from './looks.js';
+import { LOOKS, LUZES, lookPorId, receitaPadrao, ajustesPadrao, precisaProfundidade, precisaRecorte, precisaRegiao } from './looks.js';
+import { PRONTOS, GRUPOS, diagnostico, calcula, sugestoes, frase } from './prontos.js';
 import { matriz, inversa, aplica, tamanhoSaida, arrastaCorte, encaixa } from './geo.js';
 import { Renderizador } from './render.js';
 import { tela, ctx, escala, pixels, regioes, medidas, correcao, afiaBordas, ganhoLuz } from './imagem.js';
@@ -14,17 +15,17 @@ import { abreCamera } from './camera.js';
 import { MODELOS, CATEGORIAS, CARREGA, modeloPorId, desenhaModelo, alturaModelo } from './modelos.js';
 import { le as leSessao, grava as gravaSessao } from './sessao.js';
 
-const ABAS = [['modelos', 'Modelos'], ['looks', 'Looks'], ['pincel', 'Apagar'], ['fundo', 'Fundo'], ['luz', 'Luz'], ['ajustes', 'Ajustes'], ['cortar', 'Cortar'], ['animar', 'Animar']];
+const ABAS = [['prontos', 'Prontos'], ['looks', 'Looks'], ['luz', 'Luz'], ['ajustes', 'Ajustes'], ['pincel', 'Apagar'], ['fundo', 'Fundo'], ['cortar', 'Cortar'], ['modelos', 'Montagem'], ['animar', 'Animar']];
 const EXEMPLOS = [{ id: 'filosofo', nome: 'Busto de um filósofo', luz: 'duas', matte: true }, { id: 'frutas', nome: 'Natureza-morta' }];
 
-const ABAS_MODELO = ['modelos', 'looks', 'fundo', 'ajustes'];
+const ABAS_MODELO = ['modelos', 'prontos', 'looks', 'fundo', 'ajustes'];
 
 let render = novoRender();
-const E = { base: null, origem: null, matte: null, r: receitaPadrao(), aba: 'modelos', cat: 'todos', extras: [], escolhendo: null, exemplo: null, hist: [], pos: -1,
+const E = { base: null, origem: null, matte: null, r: receitaPadrao(), aba: 'prontos', grupo: 'foto', cat: 'todos', extras: [], escolhendo: null, exemplo: null, hist: [], pos: -1,
   zoom: 1, px: 0, py: 0, comparar: false, divisor: .5, luzSel: 0, sel: null, pincel: 46, modoPincel: 'toca', apaga: 'apagar', refina: null, mov: 'orbita', movForca: 60, recusou: false, arrastando: false };
 const info = new WeakMap(); // por foto: {prof, velha, ganho}
 const dados = (b = E.base) => { let d = info.get(b); if (!d) info.set(b, d = { ganho: ganhoLuz(b) }); return d; };
-const clona = (r) => ({ ...r, aj: { ...r.aj }, luz: r.luz && structuredClone(r.luz), fundo: { ...r.fundo }, geo: { ...r.geo }, data: { ...r.data }, modelo: r.modelo && structuredClone(r.modelo) });
+const clona = (r) => ({ ...r, aj: { ...r.aj }, luz: r.luz && structuredClone(r.luz), fundo: { ...r.fundo }, geo: { ...r.geo }, data: { ...r.data }, modelo: r.modelo && structuredClone(r.modelo), pronto: r.pronto && { ...r.pronto } });
 
 function novoRender() {
   const r = new Renderizador();
@@ -49,25 +50,27 @@ function botoes() { $('desfazer').disabled = E.pos <= 0; $('refazer').disabled =
 function abre(c, { look, prof, matte, exemplo = null, r, modelo } = {}) {
   E.extras = []; E.escolhendo = null;
   E.base = E.origem = c; E.matte = matte || null; E.exemplo = exemplo; E.r = r || receitaPadrao(); E.sel = null; E.refina = null; E.luzSel = 0; E.hist = []; E.pos = -1; E.recusou = false; compararLiga(false);
-  if (prof) Object.assign(dados(), { prof, ganho: ganhoLuz(c, prof) }); if (matte) dados().objeto = matte; resetaZoom(); grava1();
+  if (prof) Object.assign(dados(), { prof, ganho: ganhoLuz(c, prof) }); if (matte && matte.width > 64) dados().objeto = matte; resetaZoom(); grava1();
   if (look && look !== 'original') { E.r.look = look; grava1(); garanteParaReceita(); }
   // O modelo escolhido continua valendo para a foto nova, com os mesmos textos e cores.
   if (modelo) poeModelo(modelo.id, modelo); else { painel(); redesenha(); }
-  if (!r && !matte && guarda.le('baixar', false)) garante(['recorte']).then((ok) => { if (ok) { miniaturasDepois(); redesenha(); } });
+  if (!r && !matte && guarda.le('baixar', false)) garante(['recorte']).then((ok) => { if (ok) { refazPronto(); if (E.aba === 'prontos') painel(); miniaturasDepois(); redesenha(); } });
 }
-async function carregaExemplo(i, modelo) {
+// Exemplo sem gente: recorte vazio, para não baixar nada à toa.
+const semPessoa = () => { const c = tela(64, 64), x = ctx(c); x.fillRect(0, 0, 64, 64); return c; };
+async function carregaExemplo(i, modelo, pronto) {
   const x = EXEMPLOS[i], pega = async (s) => createImageBitmap(await (await fetch(`exemplos/${x.id}${s}`)).blob());
   const [f, p, m] = await Promise.all([pega('.jpg'), pega('-prof.png'), x.matte ? pega('-recorte.png') : null]);
   const c = tela(f.width, f.height); ctx(c).drawImage(f, 0, 0);
   // Profundidade em 16 bits: byte alto no vermelho, byte baixo no verde.
   const a = pixels(escala(p, p.width, p.height)), prof = { w: p.width, h: p.height, data: new Float32Array(p.width * p.height) };
   for (let k = 0; k < prof.data.length; k++) prof.data[k] = (a[k * 4] * 256 + a[k * 4 + 1]) / 65535;
-  abre(c, { prof: afiaBordas(prof), matte: m && escala(m, m.width, m.height), exemplo: i, modelo });
-  if (x.luz && !modelo) { E.r.luzId = x.luz; E.r.luz = structuredClone(LUZES.find((l) => l.id === x.luz).luz); grava1(); painel(); redesenha(); }
+  abre(c, { prof: afiaBordas(prof), matte: m ? escala(m, m.width, m.height) : semPessoa(), exemplo: i, modelo });
+  if (pronto) { usaPronto(pronto); compararLiga(true); redesenha(); } else if (x.luz && !modelo) { E.r.luzId = x.luz; E.r.luz = structuredClone(LUZES.find((l) => l.id === x.luz).luz); grava1(); painel(); redesenha(); }
 }
 async function recebe(arqs) {
   arqs = [...arqs].filter((a) => a.type.startsWith('image/') || a.type.startsWith('video/') || /\.(hei[cf]|jpe?g|png|webp)$/i.test(a.name)); if (!arqs.length) return aviso('Escolha uma imagem ou um vídeo.');
-  try { const c = await escolhe(arqs, (p) => (p === null ? espera(null) : espera('Procurando o melhor clique', p))); if (c) { if (!ABAS_MODELO.includes(E.aba)) aba('modelos'); abre(c, { modelo: E.r.modelo }); } } catch (e) { aviso(e.message, 6000); } finally { espera(null); }
+  try { const c = await escolhe(arqs, (p) => (p === null ? espera(null) : espera('Procurando o melhor clique', p))); if (c) { if (!E.r.modelo || !ABAS_MODELO.includes(E.aba)) aba('prontos'); abre(c, { modelo: E.r.modelo }); } } catch (e) { aviso(e.message, 6000); } finally { espera(null); }
 }
 
 /* ---------- IA local ---------- */
@@ -79,7 +82,7 @@ const progresso = (txt) => (p, total) => espera(p < 1 && total ? `Baixando para 
 // Pergunta uma vez; modelos grandes perguntam sempre que ainda não estiverem no aparelho.
 async function permiteBaixar(tarefas, grande = false) {
   const mb = await IA.faltaBaixar(tarefas); if (!mb || (!grande && guarda.le('baixar', false))) return true;
-  const sim = await dialogo(grande ? 'Baixar o modo Caprichado?' : 'Baixar a inteligência do editor?', [el('p', {}, `São ${mb} MB, uma única vez. Depois disso, tudo roda no seu aparelho: a foto não é enviada a ninguém e não há limite de uso.`)], [{ nome: 'Agora não', valor: 'nao' }, { nome: 'Baixar', quente: true, valor: 'sim' }]);
+  const sim = await dialogo(grande ? 'Baixar o modo Caprichado?' : 'Baixar a inteligência do editor?', [el('p', {}, `Serve para reconhecer a pessoa e a profundidade da foto e acertar a luz de cada parte. São ${mb} MB, uma única vez. Depois disso, tudo roda no seu aparelho: a foto não é enviada a ninguém e não há limite de uso.`)], [{ nome: 'Agora não', valor: 'nao' }, { nome: 'Baixar', quente: true, valor: 'sim' }]);
   if (sim === 'sim') { guarda.poe('baixar', true); return true; } return false;
 }
 let filaIA = Promise.resolve();
@@ -98,7 +101,7 @@ function garante(quais, { insiste = false } = {}) {
     } catch (e) { console.error(e); aviso(navigator.onLine === false ? 'Sem internet para baixar a inteligência do editor.' : `A inteligência do editor não carregou (${e.message}). Tente de novo.`, 6000); return false; } finally { espera(null); redesenha(); }
   });
 }
-async function garanteParaReceita() { const q = []; if (precisaProfundidade(E.r)) q.push('profundidade'); const m = modeloAtual(); if (precisaRecorte(E.r) || m?.ia === 'pessoa') q.push('recorte'); if (m?.ia === 'objeto') q.push('objeto'); if (q.length) { await garante(q); miniaturasDepois(); if (E.aba === 'modelos') painel(); } }
+async function garanteParaReceita() { const q = []; if (precisaProfundidade(E.r)) q.push('profundidade'); const m = modeloAtual(); if (precisaRecorte(E.r) || precisaRegiao(E.r) || m?.ia === 'pessoa') q.push('recorte'); if (m?.ia === 'objeto') q.push('objeto'); if (q.length) { const tinha = E.matte; await garante(q); if (E.matte !== tinha) refazPronto(); miniaturasDepois(); if (['modelos', 'prontos'].includes(E.aba)) painel(); redesenha(); } }
 const refs = new WeakMap();
 function refProf() {
   const p = dados().prof; if (!p || !E.matte) return .8; if (refs.has(E.matte)) return refs.get(E.matte);
@@ -159,7 +162,19 @@ const posLuz = (p, W, H, u) => [Math.max(28 * u, Math.min(W - 28 * u, p.x * W)),
 let alfaM = { k: null, c: null };
 function alfaDaMatte(força = false) { if (alfaM.k === E.matte && !força) return alfaM.c; const c = tela(E.matte.width, E.matte.height), x = ctx(c, true), s = pixels(E.matte), d = x.createImageData(c.width, c.height); for (let i = 0; i < s.length; i += 4) d.data[i + 3] = s[i]; x.putImageData(d, 0, 0); alfaM = { k: E.matte, c }; return c; }
 
-/* ---------- modelos prontos ---------- */
+/* ---------- prontos: luz, contraste e cor com um toque ---------- */
+// Medidas da foto atual; refeitas quando o recorte chega, porque aí dá para separar pessoa e fundo.
+function diag() { const d = dados(); if (!d.diag || d.diagM !== E.matte) { d.diag = diagnostico(medidas(E.base, E.matte)); d.diagM = E.matte; } return d.diag; }
+function comPronto(r, id, forca = 100) { const c = calcula(id, diag(), forca); return { ...r, aj: c.aj, wb: c.wb, luz: c.luz, luzId: c.luz ? 'sua' : 'nenhuma', look: c.look, forca: c.forca, pronto: { id, forca } }; }
+function usaPronto(id) {
+  E.r = id ? comPronto(clona(E.r), id) : { ...clona(E.r), aj: ajustesPadrao(), luz: null, luzId: 'nenhuma', look: 'original', forca: 80, pronto: null }; E.luzSel = 0;
+  grava1(); painel(); redesenha(); if (id) garanteParaReceita();
+}
+// Recalcula o pronto em uso (força nova ou recorte que acabou de chegar), sem apagar o que a pessoa mexeu à mão.
+function refazPronto(forca) { const p = E.r.pronto; if (!p || p.mexeu) return; E.r = comPronto(E.r, p.id, forca ?? p.forca); if (forca === undefined && E.hist[E.pos]?.r.pronto?.id === p.id) E.hist[E.pos].r = clona(E.r); }
+const mexeu = () => { if (E.r.pronto) E.r.pronto.mexeu = true; };
+
+/* ---------- montagens ---------- */
 const modeloAtual = () => (E.r.modelo ? modeloPorId(E.r.modelo.id) : null);
 const sujeitoDe = (m) => (m.ia === 'objeto' ? dados().objeto : m.ia ? E.matte : null);
 const copia = (g) => { const c = tela(g.width, g.height); ctx(c).drawImage(g, 0, 0); return c; };
@@ -187,12 +202,13 @@ const compoeModelo = (dest, W, r, d) => desenhaModelo(dest, W, Object.assign(d, 
 function receitaModelo(m, velho) {
   const r = { ...receitaPadrao(), geo: { ...E.r.geo }, look: m.look || 'original', forca: m.forca || 80, modelo: { id: m.id, textos: {}, cor: 0, foco: null, zoom: 1 } };
   // Correção contida: o rosto costuma ser mais claro que a média de cabelo e roupa.
-  if (m.corrige) { const c = correcao(medidas(E.base, E.matte)); for (const k in c) r.aj[k] = Math.round(c[k] * (k === 'exposicao' && c[k] > 0 ? .4 : .7)); }
+  if (E.r.pronto) { for (const k of ['aj', 'wb', 'luz', 'luzId', 'look', 'forca', 'pronto']) r[k] = E.r[k] && typeof E.r[k] === 'object' ? structuredClone(E.r[k]) : E.r[k]; }
+  else if (m.corrige) { const c = correcao(medidas(E.base, E.matte)); for (const k in c) r.aj[k] = Math.round(c[k] * (k === 'exposicao' && c[k] > 0 ? .4 : .7)); }
   // Textos que a pessoa já escreveu seguem para o próximo modelo que tenha o mesmo campo.
   if (velho) { for (const c in m.textos) if (velho.textos?.[c] !== undefined && (velho.id === m.id || modeloPorId(velho.id)?.textos?.[c]?.[0] === m.textos[c][0])) r.modelo.textos[c] = velho.textos[c]; if (velho.id === m.id) r.modelo.cor = velho.cor; } return r;
 }
 function poeModelo(id, velho = E.r.modelo) {
-  const m = id && modeloPorId(id); E.escolhendo = null; E.r = m ? receitaModelo(m, velho) : { ...receitaPadrao(), geo: { ...E.r.geo } }; compararLiga(false); resetaZoom(); grava1(); painel(); redesenha(); if (m) { E.recusou = false; garanteParaReceita(); }
+  const m = id && modeloPorId(id); E.escolhendo = null; E.r = m ? receitaModelo(m, velho) : { ...(E.r.pronto ? clona(E.r) : receitaPadrao()), modelo: null, geo: { ...E.r.geo } }; compararLiga(false); resetaZoom(); grava1(); painel(); redesenha(); if (m) { E.recusou = false; garanteParaReceita(); }
 }
 function desenhaVistaModelo() {
   const m = modeloAtual(), folga = innerWidth < 900 ? 10 : 24, W0 = 1080, H0 = alturaModelo(m, W0), s = Math.min((visor.clientWidth - folga * 2) / W0, (visor.clientHeight - folga * 2) / H0); caixa = { w: W0 * s, h: H0 * s, ow: W0, oh: H0 };
@@ -279,21 +295,26 @@ const vivo = (f) => (v) => { f(v); E.arrastando = true; redesenha(); };
 const fim = () => { E.arrastando = false; grava1(); redesenha(); };
 const R = (o) => regua({ fim, ...o, vivo: vivo(o.vivo) });
 function aba(id) {
-  const antesAba = E.aba; E.aba = id; for (const b of $('abas').children) b.setAttribute('aria-selected', String(b.dataset.id === id)); if (id !== 'fundo') E.refina = null; E.escolhendo = null; if (id === 'animar' || id === 'cortar') { compararLiga(false); resetaZoom(); } botaoComparar(); if (antesAba === 'animar') paraAnim();
+  const antesAba = E.aba; E.aba = id; for (const b of $('abas').children) b.setAttribute('aria-selected', String(b.dataset.id === id)); if (id !== 'fundo') E.refina = null; E.escolhendo = null; if (id !== antesAba) compararLiga(false); if (id === 'animar' || id === 'cortar') resetaZoom(); botaoComparar(); if (antesAba === 'animar') paraAnim();
   painel(); $('painel').scrollTop = 0; if (id === 'pincel' && E.modoPincel === 'toca' && guarda.le('baixar', false)) preparaToque(); if (id === 'animar') iniciaAnim(); else redesenha();
 }
 const botaoComparar = () => { $('comparar').hidden = ['animar', 'cortar'].includes(E.aba) || (!!E.r.modelo && ABAS_MODELO.includes(E.aba)); };
-function painel() { botaoComparar(); const p = $('painel'), rol = p.querySelector('.modelos')?.scrollLeft, f = PAINEIS[E.aba](); p.replaceChildren(...(E.exemplo !== null && ['modelos', 'looks'].includes(E.aba) ? [cartaoExemplo()] : []), ...f.filter(Boolean)); const t = p.querySelector('.modelos'); if (t) { if (rol !== undefined) t.scrollLeft = rol; else { const a = t.querySelector('[aria-pressed=true]'); if (a) t.scrollLeft = a.offsetLeft - t.offsetLeft - 60; } } }
-const cartaoExemplo = () => el('div', { class: 'linha' }, el('button', { class: 'bt quente', style: 'flex:1', onclick: () => $('arquivo').click() }, 'Usar a minha foto'), el('button', { class: 'bt', onclick: () => carregaExemplo((E.exemplo + 1) % EXEMPLOS.length, E.r.modelo) }, 'Outro exemplo'));
+function painel() { botaoComparar(); const p = $('painel'), rol = p.querySelector('.modelos,.prontos')?.scrollLeft, f = PAINEIS[E.aba](); p.replaceChildren(...(E.exemplo !== null && ['prontos', 'modelos', 'looks'].includes(E.aba) ? [cartaoExemplo()] : []), ...f.filter(Boolean)); const t = p.querySelector('.modelos,.prontos'); if (t) { if (rol !== undefined) t.scrollLeft = rol; else { const a = t.querySelector('[aria-pressed=true]'); if (a) t.scrollLeft = a.offsetLeft - t.offsetLeft - 60; } } }
+const cartaoExemplo = () => el('div', { class: 'linha' }, el('button', { class: 'bt quente', style: 'flex:1', onclick: () => $('arquivo').click() }, 'Usar a minha foto'), el('button', { class: 'bt', onclick: () => carregaExemplo((E.exemplo + 1) % EXEMPLOS.length, E.r.modelo, E.r.modelo ? null : E.exemplo ? 'janela' : 'escura') }, 'Outro exemplo'));
 
 const minis = new Map(); let tMini, filaMini = [];
-function miniaturasDepois() { clearTimeout(tMini); tMini = setTimeout(() => { if (E.aba === 'modelos') miniaturasModelos(); if (E.aba === 'looks') { filaMini = [...minis.keys()]; proxMini(); } }, 250); }
+function miniaturasDepois() { clearTimeout(tMini); tMini = setTimeout(() => { if (E.aba === 'modelos') miniaturasModelos(); if (['looks', 'prontos'].includes(E.aba)) { filaMini = [...minis.keys()]; proxMini(); } }, 250); }
 function proxMini() {
-  if (E.aba !== 'looks' || E.arrastando) return; for (const k of filaMini.splice(0, 3)) miniatura(k, minis.get(k)); if (filaMini.length) requestAnimationFrame(proxMini); else redesenha();
+  if (!['looks', 'prontos'].includes(E.aba) || E.arrastando) return; for (const k of filaMini.splice(0, 3)) miniatura(k, minis.get(k)); if (filaMini.length) requestAnimationFrame(proxMini); else redesenha();
 }
 function miniatura(k, c) {
-  if (!c?.isConnected && !minis.has(k)) return; const r = clona(E.r); r.moldura = 'nenhuma'; r.modelo = null; if (k.startsWith('meu:')) Object.assign(r, aplicaMeu(r, meus()[+k.slice(4)])); else { r.look = k; r.forca = Math.max(r.forca, 70); }
-  const [ow, oh] = tamanhoSaida(E.base.width, E.base.height, r.geo), s = Math.max(c.width / ow, c.height / oh), W = Math.ceil(ow * s), H = Math.ceil(oh * s), g = render.desenha(pedido(r, W, H)), x = ctx(c); x.fillStyle = '#999'; x.fillRect(0, 0, c.width, c.height); x.drawImage(g, (c.width - W) / 2, (c.height - H) * .35);
+  if (!c?.isConnected && !minis.has(k)) return; const r = clona(E.r); r.moldura = 'nenhuma'; r.modelo = null; if (k.startsWith('pr:')) { if (k === 'pr:') Object.assign(r, { aj: ajustesPadrao(), luz: null, look: 'original' }); else Object.assign(r, comPronto(r, k.slice(3))); } else if (k.startsWith('meu:')) Object.assign(r, aplicaMeu(r, meus()[+k.slice(4)])); else { r.look = k; r.forca = Math.max(r.forca, 70); }
+  const [ow, oh] = tamanhoSaida(E.base.width, E.base.height, r.geo), s = Math.max(c.width / ow, c.height / oh), W = Math.ceil(ow * s), H = Math.ceil(oh * s), g = render.desenha(pedido(r, W, H)), x = ctx(c); x.fillStyle = '#999'; x.fillRect(0, 0, c.width, c.height); const cy = focoFoto(r.geo), cx = cy.x; x.drawImage(g, Math.max(c.width - W, Math.min(0, c.width / 2 - W * cx)), Math.max(c.height - H, Math.min(0, c.height / 2 - H * cy.y)));
+}
+// Centro da miniatura: a pessoa, se já houver recorte e a foto não estiver cortada.
+function focoFoto(geo) {
+  const d = dados(); if (!E.matte || geo.rot || geo.ang || geo.flip || geo.w < 1 || geo.h < 1) return { x: .5, y: .42 }; if (d.focoM === E.matte) return d.foco;
+  const q = escala(E.matte, 48, 48), a = pixels(q); let x = 0, n = 0, topo = -1; for (let i = 0; i < 2304; i++) if (a[i * 4] > 128) { x += i % 48; n++; if (topo < 0) topo = (i / 48) | 0; } d.focoM = E.matte; return d.foco = n > 40 ? { x: x / n / 48, y: Math.min(.6, topo / 48 + .2) } : { x: .5, y: .42 };
 }
 const meus = () => guarda.le('looks', []);
 const aplicaMeu = (r, m) => ({ ...r, look: m.look, forca: m.forca, aj: { ...ajustesPadrao(), ...m.aj }, luz: m.luz && structuredClone(m.luz), luzId: m.luzId });
@@ -302,9 +323,17 @@ const CORES_LUZ = [[1, .96, .9], [1, .62, .26], [1, .3, .2], [1, .2, .6], [.6, .
 const PROPS = [['livre', 'Livre', null], ['foto', 'Original', 0], ['1', '1:1', 1], ['4:5', '4:5', .8], ['3:4', '3:4', .75], ['9:16', '9:16', .5625], ['16:9', '16:9', 16 / 9]];
 function propUV() { const p = PROPS.find((x) => x[0] === E.r.geo.prop); if (!p || p[2] === null) return null; const [w, h] = tamanhoSaida(E.base.width, E.base.height, E.r.geo, Infinity, true); return (p[2] || w / h) * h / w; }
 function osdCorte() { const [w, h] = tamanhoSaida(E.base.width, E.base.height, E.r.geo); $('osd').textContent = `${w} × ${h}`; }
-const AJ = [['Luz', [['exposicao', 'Exposição'], ['contraste', 'Contraste'], ['realces', 'Realces'], ['sombras', 'Sombras']]], ['Cor', [['temp', 'Temperatura'], ['matiz', 'Matiz'], ['vibracao', 'Vibração'], ['saturacao', 'Saturação']]], ['Detalhe e filme', [['nitidez', 'Nitidez', 0], ['clareza', 'Clareza'], ['pele', 'Suavizar pele', 0], ['brilho', 'Brilho difuso', 0], ['grao', 'Grão', 0], ['vinheta', 'Vinheta'], ['desbotado', 'Desbotado', 0]]]];
+const v0 = (v) => v !== 0;
+const AJ = [['Luz', [['exposicao', 'Exposição'], ['contraste', 'Contraste'], ['realces', 'Realces'], ['sombras', 'Sombras'], ['brancos', 'Brancos'], ['pretos', 'Pretos']]], ['Luz por parte', [['rosto', 'Rosto'], ['sujeito', 'Pessoa'], ['resto', 'Fundo']]], ['Cor', [['neutro', 'Tirar cor dominante', 0], ['temp', 'Temperatura'], ['matiz', 'Matiz'], ['vibracao', 'Vibração'], ['saturacao', 'Saturação']]], ['Detalhe e filme', [['nitidez', 'Nitidez', 0], ['clareza', 'Clareza'], ['pele', 'Suavizar pele', 0], ['brilho', 'Brilho difuso', 0], ['grao', 'Grão', 0], ['vinheta', 'Vinheta'], ['desbotado', 'Desbotado', 0]]]];
 
 const PAINEIS = {
+  prontos() {
+    minis.clear(); const at = E.r.pronto, d = diag(), ids = E.grupo === 'foto' ? sugestoes(d) : null, lista = ids ? ids.map((i) => PRONTOS.find((p) => p.id === i)) : PRONTOS.filter((p) => p.grupo === E.grupo);
+    const bt = (k, nome, sel, ao) => { const c = tela(208, 248); minis.set(k, c); return el('button', { class: 'look pronto', 'data-pronto': k.slice(3), 'aria-pressed': String(sel), onclick: ao }, c, nome); }; miniaturasDepois();
+    return [fichas(GRUPOS.map(([id, nome]) => ({ id, nome })), E.grupo, (v) => { E.grupo = v; painel(); $('painel').querySelector('.prontos').scrollLeft = 0; $('painel').scrollTop = 0; }, { class: 'fichas tira cats' }), E.grupo === 'foto' && el('p', {}, frase(d)),
+      el('div', { class: 'tira looks prontos' }, bt('pr:', 'Original', !at, () => usaPronto(null)), lista.map((p) => bt('pr:' + p.id, p.nome, at?.id === p.id, () => usaPronto(p.id)))),
+      at && el('div', { class: 'opcoes' }, regua({ id: 'pf', nome: 'Força', min: 0, max: 150, padrao: 100, valor: at.forca, vivo: (v) => { at.mexeu = false; E.r.pronto.mexeu = false; refazPronto(v); E.arrastando = true; redesenha(); }, fim }), E.r.modelo && el('p', {}, 'A foto está dentro de uma montagem. Para ver só a foto, escolha "Sem montagem" na aba Montagem.'))];
+  },
   modelos() {
     if (E.escolhendo) return [el('p', {}, 'Toque em quem ou no que deve ser recortado. Toque em outras partes para somar.'), el('div', { class: 'linha' }, el('button', { class: 'bt', onclick: () => { E.escolhendo = null; painel(); redesenha(); } }, 'Cancelar'), el('button', { class: 'bt quente', style: 'flex:1', disabled: !E.escolhendo.mask, onclick: usaEscolha }, 'Usar este recorte'))];
     const M = E.r.modelo, at = modeloAtual(), lista = MODELOS.filter((m) => E.cat === 'todos' || m.cat === E.cat), vivoT = (f) => (v) => { f(v); redesenha(); };
@@ -317,19 +346,19 @@ const PAINEIS = {
       if (E.semRecorte) op.push(el('p', {}, 'Não achei o recorte sozinho nesta foto. Use "Escolher o que recortar".'));
       op.push(regua({ id: 'mz', nome: 'Tamanho da foto', min: at.ia ? 40 : 100, max: 300, padrao: 100, valor: Math.round(M.zoom * 100), vivo: vivoT((v) => { M.zoom = v / 100; }), fim: grava1 }), el('p', {}, 'Arraste a foto para reposicionar.'));
     }
-    return [fichas(CATEGORIAS.map(([id, nome]) => ({ id, nome })), E.cat, (v) => { E.cat = v; painel(); $('painel').querySelector('.modelos').scrollLeft = 0; $('painel').scrollTop = 0; }, { class: 'fichas tira cats' }), !at && el('p', {}, 'Toque em um modelo e a foto fica pronta. Depois é só salvar.'),
-      el('div', { class: 'tira modelos' }, el('button', { class: 'modelo', 'aria-pressed': String(!M), onclick: () => poeModelo(null) }, el('span', { class: 'nada' }, 'Só a foto'), 'Sem modelo'), lista.map(bt)), op.length && el('div', { class: 'opcoes' }, op)];
+    return [fichas(CATEGORIAS.map(([id, nome]) => ({ id, nome })), E.cat, (v) => { E.cat = v; painel(); $('painel').querySelector('.modelos').scrollLeft = 0; $('painel').scrollTop = 0; }, { class: 'fichas tira cats' }), !at && el('p', {}, 'Coloca a foto em uma arte pronta, com moldura e texto.'),
+      el('div', { class: 'tira modelos' }, el('button', { class: 'modelo', 'aria-pressed': String(!M), onclick: () => poeModelo(null) }, el('span', { class: 'nada' }, 'Só a foto'), 'Sem montagem'), lista.map(bt)), op.length && el('div', { class: 'opcoes' }, op)];
   },
   looks() {
     minis.clear(); const bt = (k, nome, atual, ao, x) => { const c = tela(164, 192); minis.set(k, c); return el('button', { class: 'look', 'aria-pressed': String(atual), onclick: ao }, c, nome, x); };
-    const lista = LOOKS.map((l) => bt(l.id, l.nome, E.r.look === l.id, () => { E.r.look = l.id; if (l.id !== 'original' && E.r.forca === 0) E.r.forca = 80; grava1(); painel(); redesenha(); garanteParaReceita(); }));
+    const lista = LOOKS.map((l) => bt(l.id, l.nome, E.r.look === l.id, () => { E.r.look = l.id; E.r.pronto = null; if (l.id !== 'original' && E.r.forca === 0) E.r.forca = 80; grava1(); painel(); redesenha(); garanteParaReceita(); }));
     const ms = meus().map((m, i) => bt('meu:' + i, m.nome, false, () => { E.r = aplicaMeu(E.r, m); grava1(); painel(); redesenha(); garanteParaReceita(); }, el('span', { class: 'x', role: 'button', 'aria-label': 'Excluir ' + m.nome, onclick: (e) => { e.stopPropagation(); const t = meus(); t.splice(i, 1); guarda.poe('looks', t); painel(); } }, '×')));
     const t = el('div', { class: 'tira looks' }, ms, lista); miniaturasDepois(); requestAnimationFrame(() => { const a = t.querySelector('[aria-pressed=true]'); if (a) t.scrollLeft = a.offsetLeft - t.offsetLeft - 60; });
     return [t, E.r.look !== 'original' && R({ id: 'forca', nome: 'Intensidade', min: 0, max: 100, valor: E.r.forca, padrao: 80, vivo: (v) => { E.r.forca = v; } }), el('button', { class: 'bt cheio', onclick: salvaMeuLook }, 'Guardar esta edição como look')];
   },
   luz() {
-    const r = E.r, L = r.luz, p = L?.pontos[E.luzSel], muda = () => { r.luzId = 'sua'; }, sem3d = L && !dados().prof;
-    const pre = fichas(LUZES, r.luzId, (id) => { const x = LUZES.find((l) => l.id === id); if (x.corrigir) { Object.assign(r.aj, correcao(medidas(E.base, E.matte))); r.luz = null; aviso('Luz corrigida. Ajuste fino na aba Ajustes.'); } else r.luz = x.luz && structuredClone(x.luz); r.luzId = id; E.luzSel = 0; grava1(); painel(); redesenha(); garanteParaReceita().then(() => E.aba === 'luz' && painel()); });
+    const r = E.r, L = r.luz, p = L?.pontos[E.luzSel], muda = () => { r.luzId = 'sua'; mexeu(); }, sem3d = L && !dados().prof;
+    const pre = fichas(LUZES, r.luzId, (id) => { const x = LUZES.find((l) => l.id === id); mexeu(); if (x.corrigir) { Object.assign(r.aj, correcao(medidas(E.base, E.matte))); r.luz = null; aviso('Luz corrigida. Ajuste fino na aba Ajustes.'); } else r.luz = x.luz && structuredClone(x.luz); r.luzId = id; E.luzSel = 0; grava1(); painel(); redesenha(); garanteParaReceita().then(() => E.aba === 'luz' && painel()); });
     if (!L) return [pre, el('p', {}, lookPorId(r.look).l ? `O look ${lookPorId(r.look).nome} já traz a própria luz. Escolha outra aqui para substituir.` : 'Escolha uma luz e arraste o ponto sobre a foto para mudar de onde ela vem. Os traços do rosto não são alterados.')];
     return [pre, sem3d && el('div', { class: 'linha' }, el('p', { style: 'flex:1' }, 'Sem a medida de profundidade a luz fica plana.'), el('button', { class: 'ficha', onclick: () => garante(['profundidade'], { insiste: true }).then(painel) }, 'Ativar luz 3D')),
       p && el('div', { class: 'tira' }, CORES_LUZ.map((c) => el('button', { class: 'cor', style: `background:rgb(${c.map((v) => v * 255 | 0)})`, 'aria-label': 'Cor da luz', 'aria-pressed': String(c.join() === p.cor.join()), onclick: () => { p.cor = [...c]; muda(); grava1(); painel(); redesenha(); } })), L.pontos.length < 2 ? el('button', { class: 'ficha', onclick: () => { L.pontos.push({ x: 1 - p.x, y: p.y, z: p.z, cor: [.15, .55, 1], i: p.i }); E.luzSel = 1; muda(); grava1(); painel(); redesenha(); } }, 'Segunda luz') : el('button', { class: 'ficha', onclick: () => { L.pontos.splice(E.luzSel, 1); E.luzSel = 0; muda(); grava1(); painel(); redesenha(); } }, 'Tirar esta luz')),
@@ -361,10 +390,10 @@ const PAINEIS = {
   ajustes() {
     const r = E.r, tx = el('input', { type: 'text', id: 'frase', placeholder: 'Descreva: mais quente, menos contraste', 'aria-label': 'Descreva o ajuste', onkeydown: (e) => { if (e.key === 'Enter') porTexto(tx.value); } });
     return [el('div', { class: 'linha' }, tx, el('button', { class: 'bt', onclick: () => porTexto(tx.value) }, 'Aplicar')),
-      ...AJ.map(([g, l], i) => el('details', { open: i === 0 || l.some(([k]) => r.aj[k]) }, el('summary', {}, g), el('div', { class: 'reguas' }, l.map(([k, nome, min = -100]) => R({ id: k, nome, min, valor: r.aj[k], vivo: (v) => { r.aj[k] = v; } }))))),
+      ...AJ.map(([g, l], i) => el('details', { open: i === 0 || l.some(([k]) => r.aj[k]) }, el('summary', {}, g), el('div', { class: 'reguas' }, l.map(([k, nome, min = -100]) => R({ id: k, nome, min, valor: r.aj[k], vivo: (v) => { r.aj[k] = v; if (k === 'neutro') r.wb ||= diag().neutro; mexeu(); }, fim: () => { fim(); if (['rosto', 'sujeito', 'resto'].includes(k) && v0(r.aj[k])) garanteParaReceita(); } }))))),
       !r.modelo && el('details', { open: r.data.on || r.moldura !== 'nenhuma' }, el('summary', {}, 'Data e moldura'), el('label', { class: 'marca' }, el('input', { type: 'checkbox', checked: r.data.on, onchange: (e) => { r.data.on = e.target.checked; r.data.texto ||= dataPadrao(); grava1(); painel(); redesenha(); } }), 'Carimbar a data'),
         r.data.on && el('input', { type: 'text', value: r.data.texto, maxLength: 14, 'aria-label': 'Texto da data', style: 'margin-bottom:10px', oninput: (e) => { r.data.texto = e.target.value.replace(/[^\d ':./]/g, ''); redesenha(); }, onchange: grava1 }), fichas([{ id: 'nenhuma', nome: 'Sem moldura' }, { id: 'branca', nome: 'Branca' }, { id: 'instantanea', nome: 'Instantânea' }, { id: 'preta', nome: 'Preta' }], r.moldura, (v) => { r.moldura = v; grava1(); redesenha(); })),
-      el('button', { class: 'bt cheio', onclick: () => { r.aj = ajustesPadrao(); grava1(); painel(); redesenha(); } }, 'Zerar ajustes')];
+      el('button', { class: 'bt cheio', onclick: () => { r.aj = ajustesPadrao(); r.pronto = null; grava1(); painel(); redesenha(); } }, 'Zerar ajustes')];
   },
   cortar() {
     const g = E.r.geo, feito = () => { grava1(); painel(); redesenha(); }, encaixaProp = () => { const p = propUV(); Object.assign(g, p ? encaixa(p) : { x: 0, y: 0, w: 1, h: 1 }); };
@@ -402,7 +431,7 @@ async function salvaMeuLook() {
   await dialogo('Guardar look', [el('p', {}, 'Guarda look, ajustes e luz. Recorte e fundo ficam de fora.'), i], [{ nome: 'Cancelar' }, { nome: 'Guardar', quente: true, ao: () => { const n = i.value.trim(); if (!n) { i.focus(); return false; } const r = E.r, l = meus(); l.unshift({ nome: n, look: r.look, forca: r.forca, aj: r.aj, luz: r.luz, luzId: r.luzId }); aviso(guarda.poe('looks', l.slice(0, 24)) ? 'Look guardado no início da lista.' : 'Este navegador não deixou guardar.'); painel(); return true; } }]);
 }
 function porTexto(t) {
-  if (!t.trim()) return; const p = entende(t), r = E.r;
+  if (!t.trim()) return; const p = entende(t), r = E.r; mexeu();
   if (p.corrigir) Object.assign(r.aj, correcao(medidas(E.base, E.matte))); for (const [k, v] of Object.entries(p.ajustes)) r.aj[k] = Math.max(k === 'pele' || k === 'grao' || k === 'nitidez' || k === 'brilho' || k === 'desbotado' ? 0 : -100, Math.min(100, r.aj[k] + v));
   if (p.look) { r.look = p.look; r.forca ||= 80; } if (p.flash) { r.luz = structuredClone(LUZES.find((l) => l.id === 'flash').luz); r.luzId = 'flash'; } if (p.luz) { r.luz = { flash: 0, amb: .58, pontos: [{ ...p.luz, z: .78, cor: [1, .96, .9], i: 1.15 }] }; r.luzId = 'sua'; }
   const fez = p.feito.length > 0; if (fez) { if (p.fundo) poeFundo(p.fundo); else grava1(); painel(); redesenha(); garanteParaReceita(); }
@@ -440,7 +469,7 @@ async function exporta() { if (!E.base) return; await garanteParaReceita(); cons
 /* ---------- animação ---------- */
 let anim = null;
 async function iniciaAnim() {
-  const eu = anim = { t0: performance.now() }; if (!(await garante(['profundidade'], { insiste: true })) && !dados().prof) { aviso('A animação precisa da medida de profundidade.'); return aba('modelos'); }
+  const eu = anim = { t0: performance.now() }; if (!(await garante(['profundidade'], { insiste: true })) && !dados().prof) { aviso('A animação precisa da medida de profundidade.'); return aba('prontos'); }
   if (anim !== eu) return; eu.foto = (() => { const [W, H] = tamanhoSaida(E.base.width, E.base.height, E.r.geo, 1280), c = tela(W, H); ctx(c).drawImage(render.desenha(pedido(E.r, W, H)), 0, 0); return c; })(); eu.prof = profRecortada(dados().prof, E.base.width, E.base.height, E.r.geo, eu.foto.width / eu.foto.height);
   const s = Math.min(visor.clientWidth / eu.foto.width, visor.clientHeight / eu.foto.height); caixa = { w: eu.foto.width * s, h: eu.foto.height * s }; quadroEl.style.width = caixa.w + 'px'; quadroEl.style.height = caixa.h + 'px'; posiciona(); ctx(sobre).clearRect(0, 0, sobre.width, sobre.height); vista.width = eu.foto.width; vista.height = eu.foto.height; $('osd').textContent = '';
   const q = () => { if (anim !== eu) return; eu.id = requestAnimationFrame(q); if (eu.pausa || document.hidden) return; ctx(vista).drawImage(render.anima(eu.foto, eu.prof, vista.width, vista.height, quadroAnim(E.mov, ((performance.now() - eu.t0) / 4000) % 1, E.movForca)), 0, 0); }; q();
@@ -455,14 +484,14 @@ async function fazVideo() {
 }
 
 /* ---------- ligações ---------- */
-$('abas').append(...ABAS.map(([id, nome]) => el('button', { role: 'tab', 'data-id': id, 'aria-selected': String(id === 'modelos'), onclick: () => aba(id) }, icone(id), nome)));
+$('abas').append(...ABAS.map(([id, nome]) => el('button', { role: 'tab', 'data-id': id, 'aria-selected': String(id === 'prontos'), onclick: () => aba(id) }, icone(id), nome)));
 $('abrir').onclick = () => $('arquivo').click(); $('arquivo').onchange = (e) => { const f = [...e.target.files]; e.target.value = ''; if (f.length) recebe(f); };
 $('arquivo-fundo').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { E.r.fundo.img = await carregaImagem(f); poeFundo({ modo: 'imagem' }); } catch (x) { aviso(x.message, 5000); } };
 $('arquivo-mais').onchange = async (e) => {
   const f = [...e.target.files].slice(0, 5); e.target.value = ''; if (!f.length) return; espera('Abrindo as fotos');
   try { const l = []; for (const x of f) { const c = await carregaImagem(x), k = Math.min(1, 2048 / Math.max(c.width, c.height)); l.push(k < 1 ? escala(c, c.width * k, c.height * k) : c); } E.extras.forEach((x) => render.esquece(x)); E.extras = l; painel(); redesenha(); } catch (x) { aviso(x.message, 5000); } finally { espera(null); }
 };
-$('camera').hidden = !navigator.mediaDevices?.getUserMedia; $('camera').onclick = async () => { const volta = E.aba === 'animar'; if (volta) aba('modelos'); const r = await abreCamera(render); if (r) { aba(r.look && r.look !== 'original' ? 'looks' : 'modelos'); abre(r.foto, { look: r.look }); } redesenha(); };
+$('camera').hidden = !navigator.mediaDevices?.getUserMedia; $('camera').onclick = async () => { const volta = E.aba === 'animar'; if (volta) aba('prontos'); const r = await abreCamera(render); if (r) { aba(r.look && r.look !== 'original' ? 'looks' : 'prontos'); abre(r.foto, { look: r.look }); } redesenha(); };
 $('desfazer').onclick = () => anda(-1); $('refazer').onclick = () => anda(1); $('exportar').onclick = exporta; $('comparar').onclick = () => { compararLiga(!E.comparar); redesenha(); }; $('cancelar').onclick = () => cancelaAtual?.();
 addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]') || e.target.matches('input[type=text],input[type=password],textarea')) return; const c = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
@@ -474,8 +503,8 @@ new ResizeObserver(() => { if (E.aba === 'animar') { paraAnim(); iniciaAnim(); }
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.claude) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 const anterior = await leSessao();
-if (anterior) { abre(anterior.base, { r: { ...receitaPadrao(), ...anterior.r } }); aviso('Retomei sua última edição.'); garanteParaReceita(); } else await carregaExemplo(0, { id: 'capa' }).catch((e) => { console.error(e); aviso('Abra uma foto para começar.'); });
+if (anterior) { abre(anterior.base, { r: { ...receitaPadrao(), ...anterior.r } }); aviso('Retomei sua última edição.'); garanteParaReceita(); } else await carregaExemplo(1, null, 'escura').catch((e) => { console.error(e); aviso('Abra uma foto para começar.'); });
 // As letras dos modelos são desenhadas em canvas: redesenha quando as fontes chegarem.
 Promise.allSettled(CARREGA.map((f) => document.fonts.load(f))).then(() => { fontesOk = 1; miniaturasDepois(); redesenha(); });
 // Gancho para testes no navegador.
-window.__clarao = { E, final, aba, recebe, poeModelo, obj: () => dados().objeto };
+window.__clarao = { E, final, aba, recebe, poeModelo, usaPronto, diag, obj: () => dados().objeto };

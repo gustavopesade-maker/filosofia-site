@@ -73,7 +73,7 @@ export const LUZES = [
 ];
 
 export const ajustesPadrao = () => ({
-  exposicao: 0, contraste: 0, realces: 0, sombras: 0, temp: 0, matiz: 0, vibracao: 0, saturacao: 0,
+  exposicao: 0, contraste: 0, realces: 0, sombras: 0, brancos: 0, pretos: 0, sujeito: 0, rosto: 0, resto: 0, neutro: 0, temp: 0, matiz: 0, vibracao: 0, saturacao: 0,
   clareza: 0, nitidez: 0, brilho: 0, grao: 0, vinheta: 0, desbotado: 0, pele: 0,
 });
 
@@ -84,7 +84,7 @@ export const receitaPadrao = () => ({
   fundo: { modo: 'nenhum', raio: 45, corA: '#f2f0ea', corB: '#f2f0ea', img: null },
   geo: { rot: 0, flip: false, ang: 0, x: 0, y: 0, w: 1, h: 1, prop: 'livre' },
   data: { on: false, texto: '', cor: '#ff8a2b' },
-  moldura: 'nenhuma', modelo: null,
+  moldura: 'nenhuma', modelo: null, pronto: null, wb: null,
 });
 
 // A receita precisa do mapa de profundidade?
@@ -93,3 +93,5 @@ export function precisaProfundidade(r) {
   return !!(r.luz || (r.forca > 0 && l && (l.flash || l.pontos)));
 }
 export const precisaRecorte = (r) => r.fundo.modo !== 'nenhum';
+// Ajustes de luz por região (pessoa, rosto, fundo) ficam melhores com o recorte.
+export const precisaRegiao = (r) => !!(r.aj.sujeito || r.aj.rosto || r.aj.resto);

@@ -14,13 +14,14 @@ node --test editor/tests/*.test.mjs
 
 | Aba | O que faz | Onde roda |
 |---|---|---|
-| Modelos | 27 modelos prontos de um toque (capa de revista, instantânea, tira de filme, story, figurinha, oferta, aniversário…), com textos, cores e várias fotos | aparelho (13 MB para recortar pessoa, 14 MB para produto) |
+| Prontos | 28 correções de luz, contraste e cor com um toque (foto escura, contra a luz, cor natural, rosto iluminado, luz de janela, estúdio, selfie, comida…), calculadas a partir das medidas da foto | aparelho (13 MB para separar a pessoa, 19 MB para as luzes com relevo) |
+| Montagem | 27 artes com a foto dentro (capa de revista, instantânea, tira de filme, story, figurinha, oferta, aniversário…), com textos, cores e várias fotos | aparelho (13 MB para recortar pessoa, 14 MB para produto) |
 | Looks | 17 looks (digicam, flash, filme, hora dourada, P&B…), intensidade e looks próprios | aparelho |
 | Luz | Flash, janela, sol, vela e duas cores; arraste a luz sobre a foto | aparelho (19 MB) |
 | Apagar | Toque seleciona o objeto inteiro (14 MB); apagar Rápido (28 MB) ou Caprichado (103 MB) | aparelho |
 | Apagar, Criar | Descreva o que colocar na área selecionada | Google Gemini, com a chave do usuário |
 | Fundo | Desfoque de lente, cor, degradê, imagem, transparente, P&B | aparelho (13 MB) |
-| Ajustes | 15 controles, pedido por texto, data e moldura | aparelho |
+| Ajustes | 21 controles, pedido por texto, data e moldura | aparelho |
 | Cortar | Proporções, nivelar, girar, espelhar | aparelho |
 | Animar | Vídeo de 4 s com paralaxe, em MP4 ou WebM | aparelho |
 
@@ -28,7 +29,11 @@ Também: câmera com look ao vivo, melhor clique a partir de várias fotos ou de
 
 Os tamanhos são o download na primeira vez que o recurso é usado, mais 15 MB do motor de IA. Depois ficam guardados no navegador.
 
-## Criar um modelo novo
+## Como funcionam os Prontos
+
+`medidas()` em `js/imagem.js` mede a foto (pontos de preto e branco, meio-tom, luz da pessoa e do fundo, cor da luz). `diagnostico()` em `js/prontos.js` transforma isso em uma lista de problemas e em uma correção automática; cada item de `PRONTOS` soma o seu caráter a ela. Por isso a mesma opção mexe muito em uma foto ruim e quase nada em uma boa. Para criar outro, acrescente um item à lista. Dois cuidados que valem manter: o rosto só é clareado quando está bem mais escuro que o fundo, nunca para alcançar um tom fixo de pele, e o branco da foto não vira cinza ao escurecer.
+
+## Criar uma montagem nova
 
 Cada modelo é um item da lista `MODELOS` em `js/modelos.js`: nome, categoria, proporção, look, textos editáveis, paletas e uma função `d(x, H, k)` que desenha numa folha de 1080 de largura. `k.foto(i, x, y, w, h)` coloca a foto, `k.sujeito` e `k.sobre` colocam a pessoa ou o produto recortado. A miniatura, os campos e o arquivo final saem daí. Modelos com `ia` precisam de um desenho alternativo para quando `k.rec` for nulo.
 
@@ -46,7 +51,7 @@ Ao publicar mudanças, troque a versão `V` em `sw.js`.
 
 ## Código
 
-`js/app.js` estado, gestos e painéis · `js/render.js` e `js/shaders.js` motor WebGL2 · `js/modelos.js` modelos prontos · `js/looks.js` looks e luzes · `js/ia.js` e `js/ia-worker.js` modelos · `js/gemini.js` criação · `js/frases.js` pedidos por texto · `js/geo.js` recorte · `js/saida.js` arquivo final
+`js/app.js` estado, gestos e painéis · `js/render.js` e `js/shaders.js` motor WebGL2 · `js/prontos.js` correções de um toque · `js/modelos.js` montagens · `js/looks.js` looks e luzes · `js/ia.js` e `js/ia-worker.js` modelos · `js/gemini.js` criação · `js/frases.js` pedidos por texto · `js/geo.js` recorte · `js/saida.js` arquivo final
 
 ## Licenças de terceiros
 

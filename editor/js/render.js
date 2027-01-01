@@ -156,7 +156,8 @@ export class Renderizador {
     this.#passo('COR', t2, { uSrc: t1.t, uBaixa: baixa, uLuz: luz, uTemLuz: luz ? 1 : 0,
       uExposicao: n('exposicao') * 1.8, uContraste: n('contraste') * .85, uRealces: n('realces'), uSombras: n('sombras'), uTemp: n('temp'), uMatiz: n('matiz'),
       uVibracao: n('vibracao'), uSaturacao: n('saturacao'), uClareza: n('clareza') * .9, uDesbotado: n('desbotado'),
-      uOmbro: temLuz ? 1 : Math.min(1, Math.max(0, n('exposicao') * 2.5, n('sombras') * 1.5, n('realces') * 2)),
+      uWB: (r.wb || [1, 1, 1]).map((v) => v ** n('neutro')), uBrancos: n('brancos'), uPretos: n('pretos'), uSujeito: n('sujeito'), uRosto: n('rosto'), uResto: n('resto'), uMatte: matte, uTemMatte: matte ? 1 : 0, uX: X,
+      uOmbro: temLuz ? 1 : Math.min(1, Math.max(0, n('exposicao') * 2.5, n('sombras') * 1.5, n('realces') * 2, n('sujeito') * 3, n('rosto') * 3, n('brancos') * 2)),
       uMix: f, uLSat: c.sat ?? 1, uLCon: c.con ?? 0, uLFade: c.fade ?? 0, uGuarda: L.guarda ?? 1, uPB: L.id === 'pb' ? 1 : 0,
       uLift: v3('lift', 0), uGama: v3('gama', 1), uGain: v3('gain', 1), uTSom: v3('som', 0), uTLuz: v3('luz', 0) });
     this.#mip(t2);
