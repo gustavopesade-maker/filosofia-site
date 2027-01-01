@@ -84,7 +84,7 @@ export const receitaPadrao = () => ({
   fundo: { modo: 'nenhum', raio: 45, corA: '#f2f0ea', corB: '#f2f0ea', img: null },
   geo: { rot: 0, flip: false, ang: 0, x: 0, y: 0, w: 1, h: 1, prop: 'livre' },
   data: { on: false, texto: '', cor: '#ff8a2b' },
-  moldura: 'nenhuma',
+  moldura: 'nenhuma', modelo: null,
 });
 
 // A receita precisa do mapa de profundidade?

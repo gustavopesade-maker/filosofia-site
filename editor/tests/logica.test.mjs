@@ -33,3 +33,14 @@ test('pedido ao Gemini segue a edição por máscara e a resposta é lida nos do
 test('looks: ids únicos, e só os que têm luz pedem profundidade', () => { assert.equal(new Set(LOOKS.map((l) => l.id)).size, LOOKS.length); const r = receitaPadrao(); assert.equal(precisaProfundidade(r), false); r.look = 'flash'; assert.equal(precisaProfundidade(r), true); r.forca = 0; assert.equal(precisaProfundidade(r), false); r.look = 'filme'; r.forca = 80; assert.equal(precisaProfundidade(r), false); });
 test('animações começam e terminam no mesmo ponto', () => { for (const { id } of MOVIMENTOS) { const a = quadro(id, 0, 100), b = quadro(id, 1, 100); perto(a.des[0], b.des[0], 1e-9); perto(a.des[1], b.des[1], 1e-9); perto(a.zoom, b.zoom); perto(a.zprof, b.zprof); } });
 test('o service worker lista todos os módulos', () => { const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); for (const f of readdirSync(new URL('../js/', import.meta.url))) assert.ok(sw.includes(`'${f.replace('.js', '')}'`), f); });
+test('modelos: ids e categorias válidos, look existente, textos e cores bem formados', async () => {
+  const { MODELOS, CATEGORIAS, alturaModelo, modeloPorId } = await import('../js/modelos.js'), cats = new Set(CATEGORIAS.map((c) => c[0])), looks = new Set(LOOKS.map((l) => l.id)), hex = (c) => /^#[0-9a-f]{6}$/.test(c);
+  assert.equal(new Set(MODELOS.map((m) => m.id)).size, MODELOS.length); assert.ok(MODELOS.length >= 20);
+  for (const m of MODELOS) {
+    assert.ok(cats.has(m.cat), m.id); assert.ok(m.prop > .5 && m.prop <= 1.6, m.id); assert.equal(typeof m.d, 'function'); if (m.look) assert.ok(looks.has(m.look), `${m.id}: ${m.look}`); assert.ok(!m.ia || ['pessoa', 'objeto'].includes(m.ia), m.id);
+    for (const [rotulo, valor] of Object.values(m.textos || {})) assert.ok(rotulo && valor && valor.length <= 90, m.id); for (const c of m.cores || []) assert.ok(c.flat().every(hex), m.id);
+    assert.ok(alturaModelo(m, 1080) <= 1920, m.id); assert.equal(modeloPorId(m.id), m);
+  }
+  for (const [c] of CATEGORIAS) assert.ok(c === 'todos' || MODELOS.some((m) => m.cat === c), c);
+});
+test('receita nova não tem modelo; o service worker guarda as fontes dos modelos', () => { assert.equal(receitaPadrao().modelo, null); const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); for (const f of readdirSync(new URL('../fontes/', import.meta.url))) if (f.endsWith('.woff2')) assert.ok(sw.includes(`'${f.replace('.woff2', '')}'`), f); });

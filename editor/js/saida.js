@@ -4,11 +4,11 @@ import { el, dialogo, aviso, fichas } from './ui.js';
 
 // Dígitos de sete segmentos, como o carimbo das câmeras antigas.
 const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
-function carimbo(x, texto, W, H, cor) {
+export function carimbo(x, texto, W, H, cor) {
   const h = Math.min(W, H) * .034, w = h * .54, e = h * .13, esp = w * .42; let larg = 0;
   for (const c of texto) larg += c in SEG ? w + esp : c === ' ' ? w * 1.1 : w * .7;
   let px = W - larg - Math.min(W, H) * .045; const py = H - h - Math.min(W, H) * .05;
-  x.save(); x.strokeStyle = x.fillStyle = cor; x.lineWidth = e; x.lineCap = 'round'; x.shadowColor = cor; x.shadowBlur = h * .35; x.transform(1, 0, -.08, 1, py * .08, 0);
+  x.save(); x.strokeStyle = x.fillStyle = cor; x.lineWidth = e; x.lineCap = 'round'; x.shadowColor = cor; x.shadowBlur = h * .35 * Math.hypot(x.getTransform().a, x.getTransform().b); x.transform(1, 0, -.08, 1, py * .08, 0);
   for (const c of texto) {
     if (c in SEG) {
       const g = e * .7, S = { a: [g, 0, w - g, 0], b: [w, g, w, h / 2 - g], c: [w, h / 2 + g, w, h - g], d: [g, h, w - g, h], e: [0, h / 2 + g, 0, h - g], f: [0, g, 0, h / 2 - g], g: [g, h / 2, w - g, h / 2] };
@@ -36,7 +36,7 @@ export function compoeFinal(dest, gl, r, comMoldura = true) {
 }
 
 // No Claude a página usa a permissão de download da plataforma; fora dele, um link comum.
-let baixador; const noClaude = () => typeof window.claude?.use === 'function';
+let baixador; const noClaude = () => typeof globalThis.claude?.use === 'function';
 if (noClaude()) window.claude.use('downloads').then((d) => { baixador = d; }).catch(() => {});
 export async function salva(blob, nome) {
   if (noClaude()) { baixador ||= await window.claude.use('downloads'); if (!baixador) throw new Error('Salvar arquivos não está disponível nesta visualização.'); await baixador.save({ filename: nome, data: blob }); return; }
@@ -46,9 +46,9 @@ export function podeCompartilhar(blob, nome) { try { return !noClaude() && !!nav
 export const compartilha = (blob, nome) => navigator.share({ files: [new File([blob], nome, { type: blob.type })] });
 export const nomeArquivo = (ext) => { const d = new Date(), z = (n) => String(n).padStart(2, '0'); return `clarao-${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.${ext}`; };
 
-export async function dialogoSalvar({ tamanho, transparente, gera }) {
-  const [W, H] = tamanho, maior = Math.max(W, H), op = { fmt: transparente ? 'png' : 'jpg', lado: maior };
-  const tams = [{ id: maior, nome: `Original ${W}×${H}` }, ...[2048, 1080].filter((l) => l < maior).map((l) => ({ id: l, nome: `${l} px` }))];
+export async function dialogoSalvar({ tamanho, tamanhos, transparente, gera }) {
+  const [W, H] = tamanho || [1, 1], maior = Math.max(W, H), op = { fmt: transparente ? 'png' : 'jpg', lado: tamanhos ? tamanhos[0].id : maior };
+  const tams = tamanhos || [{ id: maior, nome: `Original ${W}×${H}` }, ...[2048, 1080].filter((l) => l < maior).map((l) => ({ id: l, nome: `${l} px` }))];
   const faz = async () => { const c = await gera(op.lado), b = await new Promise((ok) => c.toBlob(ok, op.fmt === 'png' ? 'image/png' : 'image/jpeg', .94)); if (!b) throw new Error('O navegador não conseguiu gerar um arquivo deste tamanho. Tente um tamanho menor.'); return b; };
   let blob = null, chave = ''; const pronto = async () => { const k = op.fmt + op.lado; if (k !== chave) { blob = await faz(); chave = k; } return blob; };
   const roda = (f) => async () => { try { await f(await pronto(), nomeArquivo(op.fmt)); return true; } catch (e) { if (e.name !== 'AbortError') aviso(e.message || 'Não foi possível salvar.', 5000); return false; } };

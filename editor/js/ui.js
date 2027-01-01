@@ -20,7 +20,7 @@ export function regua({ id, nome, min = -100, max = 100, valor, padrao = 0, vivo
   const cx = el('div', { class: 'regua' + (zero ? ' zero' : '') }, el('label', { htmlFor: 'r-' + id }, nome), el('output', {}, out), inp);
   const mostra = () => { const v = +inp.value; out.textContent = (min < 0 && v > 0 ? '+' : '') + v; cx.classList.toggle('ativa', v !== padrao); };
   inp.addEventListener('input', () => { if (min < 0 && Math.abs(inp.value) < 3 && inp.matches(':active')) inp.value = 0; mostra(); vivo(+inp.value); });
-  inp.addEventListener('change', () => fim?.());
+  inp.addEventListener('espelha', mostra); inp.addEventListener('change', () => fim?.());
   out.addEventListener('click', () => { inp.value = padrao; mostra(); vivo(padrao); fim?.(); });
   mostra(); return cx;
 }

@@ -1,4 +1,10 @@
 /* Corpo de câmera compacta: plástico prateado, visor preto, um único ponto quente (o disparo). */
+@font-face{font-family:"Archivo";src:url(fontes/archivo.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;font-stretch:62% 125%}
+@font-face{font-family:"Anton";src:url(fontes/anton.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fontes/bodoni-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fontes/bodoni-500i.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fontes/caveat.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fontes/space-mono.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root{--corpo:#dfded9;--corpo2:#cfcec8;--claro:#f1f0ec;--tinta:#1a1a19;--fraco:#55544f;--visor:#101010;--quente:#e8401a;--quente2:#c93311;--linha:#b9b8b1;--r:12px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -44,7 +50,7 @@ progress::-webkit-progress-bar{background:#555}progress::-webkit-progress-value{
 #abas button{flex:1 0 54px;min-height:58px;display:grid;place-items:center;align-content:center;gap:3px;font-size:13px;color:var(--fraco);padding:0 2px}
 #abas [aria-selected=true]{color:var(--tinta);font-weight:650;box-shadow:inset 0 3px var(--quente)}
 
-#painel{grid-area:painel;padding:12px;max-height:min(39vh,330px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+#painel{grid-area:painel;padding:12px;max-height:min(42vh,360px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
 #painel>*{flex:none}
 #painel p{margin:0;font-size:14px;color:var(--fraco)}
 h2{margin:0;font-size:15px;font-weight:650}
@@ -53,6 +59,14 @@ h2{margin:0;font-size:15px;font-weight:650}
 .look canvas{display:block;width:82px;height:96px;object-fit:cover;border-radius:10px;background:#bbb;margin-bottom:5px}
 .look[aria-pressed=true]{font-weight:650}.look[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--corpo),0 0 0 5px var(--quente)}
 .look .x{position:absolute;right:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#000b;color:#fff;display:grid;place-items:center;font-size:16px}
+.modelos{gap:12px;align-items:flex-end}
+.modelo{flex:none;padding:0;font-size:13px;line-height:1.2;text-align:center;border-radius:6px;display:grid;justify-items:center;gap:7px;color:var(--fraco)}
+.modelo canvas,.modelo .nada{display:block;height:124px;width:auto;border-radius:4px;box-shadow:0 1px 5px #0004}
+.modelo .nada{width:84px;box-shadow:inset 0 0 0 2px var(--linha);display:grid;place-items:center}
+.modelo[aria-pressed=true]{color:var(--tinta);font-weight:650}.modelo[aria-pressed=true]>:first-child{box-shadow:0 0 0 2px var(--corpo),0 0 0 5px var(--quente)}
+.campo{display:grid;grid-template-columns:minmax(74px,auto) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.campos{display:grid;gap:8px}
+.opcoes{display:flex;flex-direction:column;gap:12px}.opcoes>*{flex:none}
 .fichas{display:flex;gap:8px;flex-wrap:wrap}
 .tira.fichas{flex-wrap:nowrap}
 .ficha{flex:none;min-height:44px;padding:0 15px;border-radius:22px;background:var(--claro);font-size:15px;white-space:nowrap}
@@ -112,6 +126,9 @@ dialog a{color:inherit;font-weight:600}
   #painel{max-height:none;padding:6px 18px 18px}
   #painel .looks{flex-wrap:wrap;overflow:visible;gap:12px 10px}.looks .look{width:calc((100% - 20px)/3)}.looks .look canvas{width:100%;height:116px}
   #painel .tira{flex-wrap:wrap;overflow:visible}
+  #painel .cats{gap:6px}#painel .cats .ficha{padding:0 12px;font-size:14px;min-height:38px}
+  .opcoes{position:sticky;bottom:-18px;background:var(--corpo);border-top:1px solid var(--linha);margin:0 -18px -18px;padding:14px 18px 16px;max-height:58%;overflow-y:auto;z-index:1}
+  #painel .modelos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;align-items:end}.modelo{width:100%}.modelo canvas{height:auto;width:auto;max-width:100%;max-height:132px}.modelo .nada{height:118px;width:92px}
   header{padding:10px 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

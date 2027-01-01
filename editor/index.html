@@ -4,14 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clarão editor de fotos</title>
-<meta name="claude:search" content="Clarão é um editor de fotos em português que roda no navegador. A pessoa abre uma foto, aplica looks de câmera digital, flash e filme, reposiciona a luz da cena, apaga objetos pintando por cima, troca o fundo, recorta e anima. Visual de câmera compacta prateada com visor preto. Também: editor de imagem, filtros, relight, removedor de objetos.">
-<meta name="description" content="Editor de fotos com looks, estúdio de luz, remoção de objetos e recorte de fundo. Tudo roda no seu aparelho.">
+<meta name="claude:search" content="Clarão é um editor de fotos em português que roda no navegador. A pessoa abre uma foto e toca em um modelo pronto (capa de revista, instantânea, tira de filme, story, figurinha, oferta, aniversário) para ter o resultado completo. Também aplica looks de câmera digital, flash e filme, reposiciona a luz da cena, apaga objetos pintando por cima, troca o fundo, recorta e anima. Visual de câmera compacta prateada com visor preto. Também: editor de imagem, filtros, templates, montagem de fotos, relight, removedor de objetos.">
+<meta name="description" content="Editor de fotos com modelos prontos de um toque, looks, estúdio de luz, remoção de objetos e recorte de fundo. Tudo roda no seu aparelho.">
 <meta name="theme-color" content="#dfded9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -26,6 +24,7 @@
   </div>
   <input type="file" id="arquivo" accept="image/*,video/*" multiple hidden>
   <input type="file" id="arquivo-fundo" accept="image/*" hidden>
+  <input type="file" id="arquivo-mais" accept="image/*" multiple hidden>
 </header>
 
 <main>
@@ -56,6 +55,7 @@
 <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 5"/><circle cx="16" cy="9" r="1.4"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
 <symbol id="i-desfazer" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9"/></symbol>
+<symbol id="i-modelos" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="8" height="10" rx="1.200"/><rect x="14.500" y="3.500" width="6" height="6" rx="1.200"/><rect x="14.500" y="12.500" width="6" height="8" rx="1.200"/><path d="M3.500 17h8M3.500 20.500h5"/></symbol>
 <symbol id="i-looks" viewBox="0 0 24 24"><circle cx="9" cy="9.5" r="5.5"/><circle cx="15" cy="9.5" r="5.5"/><circle cx="12" cy="15" r="5.5"/></symbol>
 <symbol id="i-luz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></symbol>
 <symbol id="i-pincel" viewBox="0 0 24 24"><path d="M20 4c-5 2-9 6-11 10l2 2c4-2 8-7 9-12zM8.500 14.500C5 14.500 6 19 3 20c4 1.200 8 0 7.500-3.500"/></symbol>
