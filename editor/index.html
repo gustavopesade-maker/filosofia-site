@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clarão editor de fotos</title>
+<meta name="claude:search" content="Clarão é um editor de fotos em português que roda no navegador. A pessoa abre uma foto, aplica looks de câmera digital, flash e filme, reposiciona a luz da cena, apaga objetos pintando por cima, troca o fundo, recorta e anima. Visual de câmera compacta prateada com visor preto. Também: editor de imagem, filtros, relight, removedor de objetos.">
+<meta name="description" content="Editor de fotos com looks, estúdio de luz, remoção de objetos e recorte de fundo. Tudo roda no seu aparelho.">
+<meta name="theme-color" content="#dfded9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Clarão</h1>
+  <div class="acoes">
+    <button id="abrir" class="bt"><svg><use href="#i-foto"/></svg><span>Abrir foto</span></button>
+    <button id="camera" class="bt so-icone" aria-label="Abrir a câmera" title="Câmera"><svg><use href="#i-camera"/></svg></button>
+    <button id="desfazer" class="bt so-icone" aria-label="Desfazer" title="Desfazer (Ctrl+Z)"><svg><use href="#i-desfazer"/></svg></button>
+    <button id="refazer" class="bt so-icone" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)"><svg class="espelho"><use href="#i-desfazer"/></svg></button>
+    <button id="exportar" class="bt quente">Salvar</button>
+  </div>
+  <input type="file" id="arquivo" accept="image/*,video/*" multiple hidden>
+  <input type="file" id="arquivo-fundo" accept="image/*" hidden>
+</header>
+
+<main>
+  <nav id="abas" role="tablist" aria-label="Ferramentas"></nav>
+  <section id="visor" aria-label="Foto">
+    <div id="quadro"><canvas id="vista"></canvas><canvas id="sobre"></canvas><div id="divisor" hidden><i></i></div></div>
+    <p id="osd" aria-live="polite"></p>
+    <button id="comparar" aria-pressed="false">Comparar</button>
+    <div id="espera" hidden role="status"><b></b><progress max="1" value="0"></progress><button id="cancelar" hidden>Cancelar</button></div>
+    <div id="solte" hidden>Solte a foto aqui</div>
+  </section>
+  <section id="painel" role="tabpanel" aria-live="off"></section>
+</main>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+<dialog id="dialogo"></dialog>
+
+<dialog id="cam" aria-label="Câmera">
+  <div class="cam-visor"><canvas id="cam-vista"></canvas><video id="cam-video" playsinline muted hidden></video></div>
+  <div class="cam-base">
+    <div class="tira" id="cam-looks"></div>
+    <div class="cam-brilho" id="cam-brilho" role="group" aria-label="Luz da tela"></div>
+    <div class="cam-botoes"><button id="cam-fechar" class="bt">Fechar</button><button id="disparo" aria-label="Tirar foto"></button><button id="cam-virar" class="bt">Virar</button></div>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 5"/><circle cx="16" cy="9" r="1.4"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+<symbol id="i-desfazer" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9"/></symbol>
+<symbol id="i-looks" viewBox="0 0 24 24"><circle cx="9" cy="9.5" r="5.5"/><circle cx="15" cy="9.5" r="5.5"/><circle cx="12" cy="15" r="5.5"/></symbol>
+<symbol id="i-luz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></symbol>
+<symbol id="i-pincel" viewBox="0 0 24 24"><path d="M20 4c-5 2-9 6-11 10l2 2c4-2 8-7 9-12zM8.500 14.500C5 14.500 6 19 3 20c4 1.200 8 0 7.500-3.500"/></symbol>
+<symbol id="i-fundo" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.500"/><path d="M5.500 20c.5-4.500 3-6.500 6.500-6.500s6 2 6.500 6.500M3 3h3M3 3v3M21 3h-3M21 3v3"/></symbol>
+<symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></symbol>
+<symbol id="i-cortar" viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15"/></symbol>
+<symbol id="i-animar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></symbol>
+</defs></svg>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
