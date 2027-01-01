@@ -20,7 +20,7 @@ const EXEMPLOS = [{ id: 'filosofo', nome: 'Busto de um filósofo', luz: 'duas', 
 
 const ABAS_MODELO = ['modelos', 'prontos', 'looks', 'fundo', 'ajustes'];
 
-let render = novoRender();
+let render; try { render = novoRender(); } catch (e) { $('painel').append(el('h2', {}, 'Este navegador não consegue abrir o editor'), el('p', {}, 'Falta a aceleração gráfica (WebGL 2). Atualize o navegador ou abra no Chrome ou no Safari do celular.')); throw e; }
 const E = { base: null, origem: null, matte: null, r: receitaPadrao(), aba: 'prontos', grupo: 'foto', cat: 'todos', extras: [], escolhendo: null, exemplo: null, hist: [], pos: -1,
   zoom: 1, px: 0, py: 0, comparar: false, divisor: .5, luzSel: 0, sel: null, pincel: 46, modoPincel: 'toca', apaga: 'apagar', refina: null, mov: 'orbita', movForca: 60, recusou: false, arrastando: false };
 const info = new WeakMap(); // por foto: {prof, velha, ganho}
