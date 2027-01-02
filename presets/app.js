@@ -49,7 +49,7 @@ async function salva() {
 $('lista').append(...GRUPOS.flatMap((g) => {
   const h = document.createElement('h2'), d = document.createElement('div'); h.textContent = g.nome; d.className = 'grade';
   d.append(...g.itens.map((p) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pre'; b.dataset.id = p.id; b.setAttribute('aria-pressed', p.id === E.id); b.append(tela(1, 1), p.nome); b.onclick = () => escolhe(p.id); return b; })); return [h, d];
-}));
+}), $('credito'));
 $('arquivo').onchange = (e) => { abre(e.target.files[0]); e.target.value = ''; };
 $('regua').oninput = (e) => { E.forca = +e.target.value; regua(); breve(); };
 $('salvar').onclick = salva;
@@ -64,6 +64,11 @@ new ResizeObserver(breve).observe($('palco'));
 try {
   motor = new Motor(); regua();
   // se o celular ficar sem memória de vídeo, recomeça com a foto menor
-  motor.cv.addEventListener('webglcontextlost', () => { E.pronta = false; const c = reduz(E.c, 2048), m = E.minha; motor = new Motor(); motor.max = 2048; usa(c, m); }, { once: true });
-  const r = await fetch('exemplo.jpg'); const b = await createImageBitmap(await r.blob()); if (!E.minha) usa(reduz(b, 1600), false);
+  motor.cv.addEventListener('webglcontextlost', () => { E.pronta = false; const c = reduz(E.c, 2048), m = E.minha; motor = new Motor(); motor.max = 2048; if (E.filmes) motor.carregaFilmes(E.filmes); usa(c, m); }, { once: true });
+  const pega = async (u, op) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return createImageBitmap(await r.blob(), op); };
+  const exemplo = pega('exemplo.jpg'); exemplo.catch(() => {});
+  // sem as tabelas de filme, os presets que dependem delas saem da lista em vez de aparecer errados
+  try { const f = await pega('filmes/filmes.png', { colorSpaceConversion: 'none' }); motor.carregaFilmes(E.filmes = reduz(f, 1e6)); if (E.pronta) miniaturas(); }
+  catch (e) { console.error(e); for (const p of PRESETS) if (p.filme >= 0) document.querySelector(`[data-id=${p.id}]`).hidden = true; $('credito').hidden = true; }
+  const b = await exemplo; if (!E.minha) usa(reduz(b, 1600), false);
 } catch (e) { console.error(e); if (!motor) { $('selo').textContent = 'Este navegador não abre o editor. Use o Chrome atualizado.'; $('abrir').classList.remove('quente'); $('arquivo').disabled = true; } }

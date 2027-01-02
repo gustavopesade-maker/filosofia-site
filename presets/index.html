@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Presets de foto</title>
-<meta name="claude:search" content="Editor de presets de foto em português. A pessoa abre uma foto, vê 26 presets prontos aplicados nela em miniatura, toca em um, ajusta a força, segura para ver a original e salva em JPEG. Tela escura com a foto grande em cima e a grade de miniaturas embaixo. Outros nomes: filtros de foto, predefinições, looks, estilo Lightroom.">
+<meta name="claude:search" content="Editor de presets de foto em português. A pessoa abre uma foto, vê 30 presets prontos aplicados nela em miniatura, toca em um, ajusta a força, segura para ver a original e salva em JPEG. Tela escura com a foto grande em cima e a grade de miniaturas embaixo. Outros nomes: filtros de foto, predefinições, looks, estilo Lightroom.">
 <meta name="description" content="Abra uma foto, toque num preset e veja o resultado na hora.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -37,6 +37,8 @@ main{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 28px}
 h2{font-size:16px;font-weight:650;margin:14px 0 8px;color:var(--fraca)}
 h2:first-child{margin-top:4px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+#credito{font-size:14px;color:var(--fraca);margin:22px 0 0}#credito a{color:inherit}
+.pre[hidden]{display:none}
 .pre{background:none;padding:0;text-align:left;font-weight:500;font-size:15px;line-height:1.25;border-radius:10px}
 .pre canvas{display:block;width:100%;aspect-ratio:1;border-radius:10px;background:var(--peca);margin-bottom:6px}
 .pre[aria-pressed=true] canvas{outline:3px solid var(--quente);outline-offset:2px}
@@ -65,7 +67,7 @@ h2:first-child{margin-top:4px}
   <button id="antes" type="button">Segure: original</button>
 </div>
 <div id="forca"><label for="regua">Força</label><input type="range" id="regua" min="0" max="100" value="100"><output for="regua" id="valor">100</output></div>
-<main id="lista" aria-label="Presets"></main>
+<main id="lista" aria-label="Presets"><p id="credito">Filme clássico usa tabelas de cor do projeto aberto <a href="https://github.com/pdcgomes/redlamp">Redlamp</a>, com <a href="filmes/LICENSE-MPL-2.0.txt">licença MPL 2.0</a>.</p></main>
 <div id="aviso" role="status"></div>
 <script type="module" src="app.js"></script>
 </body>

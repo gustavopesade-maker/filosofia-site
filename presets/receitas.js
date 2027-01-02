@@ -1,5 +1,6 @@
 // Receitas fixas. Números em fração (1 = máximo). cores: [giro do matiz em graus, saturação, luz].
 // tomS / tomM / tomL tingem sombras, meios-tons e luzes: [matiz em graus, intensidade].
+// filme: número da faixa em filmes/filmes.png.
 export const GRUPOS = [
   { nome: 'Luz e contraste', itens: [
     { id: 'iluminar', nome: 'Iluminar', exposicao: 1.15, sombras: .62, realces: .45, contraste: .22, clareza: .25, vib: .22 },
@@ -9,6 +10,12 @@ export const GRUPOS = [
     { id: 'segurar', nome: 'Menos claridade', exposicao: -.7, realces: .85, sombras: .2, contraste: .4, clareza: .45, vib: .3, cores: { azul: [0, .25, -.25], agua: [0, .15, -.15] } },
     { id: 'macio', nome: 'Luz macia', exposicao: .4, sombras: .42, realces: .3, contraste: .1, clareza: -.22, brilho: .5, corBrilho: [1, .95, .87], temp: .1, vib: .18, tomL: [35, .1] },
     { id: 'retrato', nome: 'Retrato', exposicao: .32, sombras: .4, realces: .4, contraste: .28, clareza: .12, nitidez: .5, temp: .05, vib: .14, tomS: [215, .07], tomL: [34, .07], brilho: .16, corBrilho: [1, .95, .88], vinheta: .2 },
+  ] },
+  { nome: 'Filme clássico', itens: [
+    { id: 'slide', nome: 'Slide vibrante', filme: 0, exposicao: .6, sombras: .4, realces: .2, clareza: .35, nitidez: .5, cores: { laranja: [-5, -.08, 0], amarelo: [-10, -.1, 0] } },
+    { id: 'prata', nome: 'Prata', filme: 1, exposicao: -.1, sombras: .15, realces: .45, contraste: .12, clareza: .75, nitidez: .7, grao: .16, vinheta: .2 },
+    { id: 'pelicula', nome: 'Película', filme: 2, exposicao: .65, sombras: .28, realces: .25, contraste: .34, clareza: .45, vib: .32, brilho: .16, corBrilho: [1, .6, .4], grao: .16 },
+    { id: 'revelada', nome: 'Foto revelada', filme: 3, exposicao: .25, sombras: .25, realces: .35, contraste: .16, clareza: .15, vib: .2, tomS: [200, .1], tomL: [350, .08], brilho: .14, corBrilho: [1, .85, .85], desbota: .05, grao: .2 },
   ] },
   { nome: 'Cores', itens: [
     { id: 'vivas', nome: 'Cores vivas', contraste: .34, clareza: .35, sombras: .3, realces: .3, vib: .85, sat: .14, nitidez: .5 },

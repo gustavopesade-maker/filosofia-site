@@ -5,9 +5,10 @@ const VS = `#version 300 es
 in vec2 p; out vec2 uv; void main(){ uv=vec2(p.x*.5+.5,.5-p.y*.5); gl_Position=vec4(p,0.,1.); }`;
 
 const FS = `#version 300 es
-precision highp float;
+precision highp float; precision highp sampler3D;
 in vec2 uv; out vec4 o;
 uniform sampler2D uFoto,uBase,uBorrao;
+uniform sampler3D uFilme; uniform float uTemFilme;
 uniform vec2 uPx; uniform float uProp,uForca;
 uniform vec3 uWB; uniform float uExp,uSombras,uRealces,uContraste,uPreto,uBranco,uClareza,uNitidez;
 uniform float uSat,uVib,uDesbota,uTeto,uBrilho,uVinheta,uGrao,uPB;
@@ -37,6 +38,7 @@ void main(){
   float N=b1+d*(1.+uClareza*1.5*(1.-.5*smoothstep(.75,1.,b)));
   N=S(N,uContraste); N=(N-uPreto)/(uBranco-uPreto); N=clamp(N,0.,1.);
   float k=(N+.002)/(L+.002); c=N+(c*k-N)*pow(min(1.,1.25/k),.75); c=cabe(c,N); // sombra muito clareada não pode inventar cor
+  if(uTemFilme>.5) c=texture(uFilme,clamp(c,0.,1.)*(32./33.)+.5/33.).rgb; // tabela de cor de um filme (filmes/)
   if(uPB<.5){
     // cores: 8 famílias, cada uma com matiz, saturação e luz
     vec3 h=rgb2hsl(c); float C[8]=float[8](0.,30.,60.,120.,180.,225.,270.,320.); float G[9]=float[9](40.,30.,30.,60.,60.,45.,45.,50.,40.);
@@ -98,11 +100,14 @@ export class Motor {
     gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     this.u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); this.u[n] = gl.getUniformLocation(p, n); }
-    gl.uniform1i(this.u.uFoto, 0); gl.uniform1i(this.u.uBase, 1); gl.uniform1i(this.u.uBorrao, 2);
+    gl.uniform1i(this.u.uFoto, 0); gl.uniform1i(this.u.uBase, 1); gl.uniform1i(this.u.uBorrao, 2); gl.uniform1i(this.u.uFilme, 3); this.filmes = []; this._filme(null);
     this.tx = {}; this.max = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
   }
   _tex(nome, un, sobe, mip) { const gl = this.gl; if (this.tx[nome]) gl.deleteTexture(this.tx[nome]); const t = this.tx[nome] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + un); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); sobe(gl);
     for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); if (mip) gl.generateMipmap(gl.TEXTURE_2D); }
+  // filmes.png: uma faixa de 33 linhas por filme; cada faixa tem 33 quadros de 33×33 (vermelho → x, verde → y, azul → quadro)
+  carregaFilmes(c) { const n = 33, x = c.getContext('2d', { willReadFrequently: true }); for (let k = 0; k * n < c.height; k++) { const p = x.getImageData(0, k * n, n * n, n).data, o = new Uint8Array(n ** 3 * 4); for (let b = 0; b < n; b++) for (let g = 0; g < n; g++) o.set(p.subarray((g * n * n + b * n) * 4, (g * n * n + b * n + n) * 4), (b * n + g) * n * 4); this.filmes.push(this._filme(o)); } }
+  _filme(o) { const gl = this.gl, t = gl.createTexture(), n = o ? 33 : 1; gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_3D, t); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, n, n, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, o || new Uint8Array(4)); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, k, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t; }
   foto(c) { // c: canvas com a foto
     const b = separaLuz(reduz(c, 384)), g = borra(reduz(c, 200)); this.w = c.width; this.h = c.height;
     this._tex('foto', 0, (gl) => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, c), true);
@@ -117,6 +122,7 @@ export class Motor {
     f('uExp', r.exposicao); f('uSombras', r.sombras); f('uRealces', r.realces); f('uContraste', r.contraste); f('uPreto', r.preto); f('uBranco', r.branco ?? 1); f('uClareza', r.clareza); f('uNitidez', r.nitidez);
     f('uSat', r.sat); f('uVib', r.vib); f('uDesbota', r.desbota); f('uTeto', r.teto ?? 1); f('uBrilho', r.brilho); f('uVinheta', r.vinheta); f('uGrao', r.grao); f('uPB', r.pb ? 1 : 0);
     gl.uniform3fv(u.uMixPB, r.pb || [0, 0, 0]); gl.uniform3fv(u.uTomS, tom(r.tomS)); gl.uniform3fv(u.uTomM, tom(r.tomM)); gl.uniform3fv(u.uTomL, tom(r.tomL)); gl.uniform3fv(u.uCorBrilho, r.corBrilho || [1, 1, 1]);
+    const fl = this.filmes[r.filme]; f('uTemFilme', fl ? 1 : 0); if (fl) { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_3D, fl); }
     gl.uniform3fv(u.uCores, CORES.flatMap((n) => r.cores?.[n] || [0, 0, 0])); gl.drawArrays(gl.TRIANGLES, 0, 3); return this.cv;
   }
 }
