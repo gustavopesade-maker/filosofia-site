@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Presets de foto</title>
+<meta name="claude:search" content="Editor de presets de foto em português. A pessoa abre uma foto, vê 26 presets prontos aplicados nela em miniatura, toca em um, ajusta a força, segura para ver a original e salva em JPEG. Tela escura com a foto grande em cima e a grade de miniaturas embaixo. Outros nomes: filtros de foto, predefinições, looks, estilo Lightroom.">
+<meta name="description" content="Abra uma foto, toque num preset e veja o resultado na hora.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--chao:#171716;--peca:#2a2a28;--tinta:#f4f3ef;--fraca:#b5b3ab;--quente:#ff5a2b;--sobre:#1b0a03}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:dark;background:var(--chao);color:var(--tinta);font:400 16px/1.4 Archivo,Roboto,system-ui,sans-serif;display:grid;grid-template:auto minmax(180px,48dvh) auto minmax(0,1fr)/minmax(0,1fr);height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px}
+h1{font-size:20px;font-weight:750;font-stretch:115%;margin:0;flex:1;white-space:nowrap}
+button,.bt{font:600 16px/1 Archivo,Roboto,system-ui,sans-serif;color:inherit;border:0;cursor:pointer}
+.bt{min-height:46px;padding:0 16px;border-radius:23px;background:var(--peca);display:inline-flex;align-items:center;white-space:nowrap}
+.bt.quente{background:var(--quente);color:var(--sobre)}
+.bt:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=file]:focus-visible+.bt{outline:3px solid #fff;outline-offset:2px}
+#palco{position:relative;background:#0b0b0b;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#palco p{position:absolute;left:10px;top:10px;margin:0;padding:6px 11px;border-radius:14px;background:#000a;font-size:14px;pointer-events:none}
+#antes{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 15px;border-radius:22px;background:#000b;font-size:15px;touch-action:none}
+#forca{display:grid;grid-template-columns:auto minmax(0,1fr) 3ch;gap:12px;align-items:center;padding:4px 14px}
+#forca output{font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{appearance:none;background:none;width:100%;height:46px;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--tinta) var(--v,100%),#55534d 0)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#55534d}
+input[type=range]::-moz-range-progress{height:4px;background:var(--tinta)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--tinta)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--tinta)}
+main{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 28px}
+h2{font-size:16px;font-weight:650;margin:14px 0 8px;color:var(--fraca)}
+h2:first-child{margin-top:4px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.pre{background:none;padding:0;text-align:left;font-weight:500;font-size:15px;line-height:1.25;border-radius:10px}
+.pre canvas{display:block;width:100%;aspect-ratio:1;border-radius:10px;background:var(--peca);margin-bottom:6px}
+.pre[aria-pressed=true] canvas{outline:3px solid var(--quente);outline-offset:2px}
+.pre[aria-pressed=true]{font-weight:700}
+#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--tinta);color:#171716;border-radius:12px;padding:12px 16px;font-weight:550;visibility:hidden;z-index:2}
+#aviso.on{visibility:visible}
+@media(min-width:860px){
+ body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 400px}
+ header{grid-column:1/-1;padding:10px 16px}
+ #palco{grid-area:2/1}
+ #forca{grid-area:3/1;padding:8px 20px}
+ main{grid-area:2/2/4/3;padding:0 16px 28px}
+}
+@media(max-height:560px) and (max-width:859px){body{grid-template-rows:auto minmax(120px,40dvh) auto minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Presets</h1>
+  <input type="file" id="arquivo" accept="image/*"><label class="bt quente" id="abrir" for="arquivo">Abrir foto</label>
+  <button class="bt" id="salvar" type="button" disabled>Salvar</button>
+</header>
+<div id="palco">
+  <canvas id="foto" role="img" aria-label="Sua foto com o preset escolhido"></canvas>
+  <p id="selo">Foto de exemplo</p>
+  <button id="antes" type="button">Segure: original</button>
+</div>
+<div id="forca"><label for="regua">Força</label><input type="range" id="regua" min="0" max="100" value="100"><output for="regua" id="valor">100</output></div>
+<main id="lista" aria-label="Presets"></main>
+<div id="aviso" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
